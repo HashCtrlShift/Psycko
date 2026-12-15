@@ -1,818 +1,172 @@
-# CLAUDE.md — Référence des Règles Verrouillées de Psycko
-
-**Objectif :** Capturer toutes les règles de jeu finalisées et sans ambiguïté pour la cohérence entre les sessions d'implémentation.  
-**Statut :** Verrouillé — ne modifier que avec l'approbation explicite d'Ekinox.
-
----
-
-## Composition du Paquet
-
-- **60 Cartes :** 4 couleurs × 15 rangs (3, 4, 5, 6, 7, 8, 9, 10, Prêtre, Valet, Cavalier, Dame, Roi, As, 2)
-- **Hauteurs des Cartes (ordre croissant) :** 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < Prêtre < Valet < Cavalier < Dame < Roi < As < 2
-  - **Le 2 est la carte la plus élevée.**
-- **Couleurs (4) :** Cosmétiques uniquement, sauf pour déterminer le premier joueur de la partie.
-- **3 Jokers (exemplaires uniques) :**
-  - *Joker de Verre* — 1 exemplaire unique
-  - *Joker Noir / Passe* — 1 exemplaire unique
-  - *Joker Couleur / Bombe* — 1 exemplaire unique
-- **Total :** 63 cartes par paquet
-
----
-
-## Phase d'Échange Pré-Jeu (~1 minute)
-
-### Objectif
-Permettre aux joueurs d'ajuster leur stratégie initiale en échangeant des cartes entre leur **main** et leurs **cartes face découverte** avant le démarrage officiel du jeu.
-
-### Mécanique d'Échange
-
-- **Échanges simultanés** : Tous les joueurs échangent en même temps
-- **Ratio** : À chaque échange, **1 carte Main ↔ 1 carte Face Découverte**
-- **Répétitions** : Un joueur peut effectuer **autant d'échanges qu'il souhaite** dans le délai imparti (limité par le serveur)
-- **Isolation** : Chaque joueur a son propre groupe de **3 cartes Face Découverte** — impossible de se battre pour la même carte
-
-### Visibilité
-
-- **Cartes Face Découverte** : Les changements sont **visibles en temps réel** à tous les joueurs (car elles sont face visible)
-- **Cartes en Main** : Restent **privées** (chaque joueur ne voit que sa propre main)
-
-### Fin de Phase d'Échange
-
-- Les joueurs cliquent sur un bouton **"Prêt !"** pour signaler leur fin d'échange
-- **Automatique après 1 minute** : Si un joueur n'a pas cliqué "Prêt !", la phase se termine quand même
-- **Démarrage du jeu** : Une fois tous les joueurs prêts (ou délai écoulé), la Phase 1 (Le Travail) commence
-
----
-
-## Phase 1 : Le Travail (The Work)
-
-### Objectif
-Les joueurs jouent **à tour de rôle** en posant des cartes de leur **main** jusqu'à ce qu'elle soit vide.
-
-### Conditions de Jeu
-
-#### Cartes Jouables
-- **Source unique** : Les cartes proviennent **exclusivement de la main du joueur**
-- Les cartes Face Découverte (Couche 2) **ne sont pas jouables** en Phase 1
-- Les cartes Face Cachée (Couche 3) **ne sont pas accessibles** en Phase 1
-
-#### Règle de Pose
-- Le joueur pose une ou plusieurs cartes de la même hauteur par tour sur la **Pile de Jeu** (par exemple : 3 x10 )
-- La carte (ou le groupe de cartes) doit respecter la **Règle de Pose** (voir les règles de pose ci-dessus)
-- On applique une seule fois l'effet d'un groupe de cartes.
-
-### Effets Spéciaux en Phase 1
-- **Joker de Verre** : voir la section « Glass Joker (Joker de Verre) »
-- **Joker Noir (Passe)** : voir la section « Black Joker (Joker Noir / Passe) »
-- **Joker Couleur (Bombe)** : voir la section « Joker Couleur (Color / Bombe) »
-- **Carte 7** : Déclenche un "Don" si applicable — **Attention particulière si c'est la dernière carte de Phase 1** (voir la section « Condition d'applicabilité du Don »)
-- **Carte 2** : voir la section « 2 Card (La Fermeture / The Closure) — Clarifications Verrouillées » — **Interdit de Terminer la Phase 1 sur un (ou plusieurs) 2**
-- **Doublon** : Actif (compare deux tours consécutifs) à partir de **3 joueurs actifs (plus de 2), décomptés via `CurrentPhase != DefPhase.Finished`**
-- **Carré** : voir la section « Carré (Quad) »
-- **Prêtre** : voir la section « Priest (Prêtre) — Clarifications Verrouillées »
-- **Valet** : voir la section « Jack (Valet) »
-
-### Pioche
-- Après chaque pose valide ou Don de Carte, le joueur effectue une **Pioche** du dessus de la **Pioche commune**
-- La carte piochée **rejoint la main du joueur**
-- **Si la Pioche est vide** et ne reviendra plus.
-
-### Incapacité à Jouer
-- Si un joueur n'a **aucune carte valide** à jouer sur la Pile, il **passe son tour** sans poser ni piocher
-- Il **ramasse immédiatement la Pile de Jeu**
-- Le jeu continue avec le joueur suivant
-
-### Ramassage Volontaire
-- Un joueur, à son tour de jeu, peut décider **stratégiquement** de **ramasser volontairement la Pile de Jeu**
-- Il **passe son tour**, sans poser ni piocher
-- Le jeu continue avec le joueur suivant
-
-### Rejeu (Bonus Tour)
-- Certains effets accordent un **rejeu** (tour supplémentaire immédiat)
-- Après un rejeu, le joueur joue à nouveau selon les mêmes règles
-- Les rejeux s'enchaînent jusqu'à épuisement des effets générateurs
-
-### Passage de Tour
-- Après que le joueur ait **posé sa carte, exécuté tous les effets et pioché**, son tour se termine
-- Le **joueur suivant** (dans le sens des aiguilles d'une montre, ou inversé selon un effet) commence son tour
-- **Cas particulier** : Si un joueur **ne peut pas jouer** ou **décide de passer volontairement** (voir "Ramassage Volontaire"), il **ramasse la Pile de Jeu** et le jeu continue avec le joueur suivant
-
-### Fin de Phase 1 : Phase Travail - Chaque Phase est unique a chaque joueur
-- Phase 1 se termine quand **deux conditions sont simultanément vraies** :
-  1. La **main du joueur actif est vide** (même en fin de tour par exemple il lui reste 2 cartes en main : il pose un 7 -> Don de sa dernière carte)
-  2. La **Pioche n'existe plus** (Pioche vide)
-- **Transition vers Phase 2** (Le Talent) — voir la section « Déclenchement » sous « Phase 2 : Le Talent (The Talent) »
-
----
-
-## Phase 2 : Le Talent (The Talent)
-
-### Déclenchement
-- La Phase 2 se déclenche quand **la main du joueur ET la Pioche sont vides**
-
-### Transition
-- Les **cartes Face Découverte (Couche 2) deviennent la main du joueur**, récupérées **en un seul bloc** (les 3 cartes d'un coup)
-- Le joueur continue de jouer à partir de cette main
-
-### Conditions de Jeu
-- Mêmes règles qu'en Phase 1 : **Règle de Pose**, **Pas de Pioche** (déjà épuisée à ce stade), **Incapacité à Jouer**, **Ramassage Volontaire**, **Rejeu**, **Passage de Tour**
-
-### Effets Spéciaux en Phase 2
-- **Mêmes effets spéciaux qu'en Phase 1** :
-  - Joker de Verre
-  - Joker Noir (Passe)
-  - Joker Couleur (Bombe)
-  - Carte 7 (Don) — **Attention particulière si c'est la dernière carte de Phase 2** (voir la section « Condition d'applicabilité du Don »)
-  - Carte 2 — **Interdit de Terminer la Phase 2 sur un (ou plusieurs) 2**
-  - Doublon (actif à partir de **3 joueurs actifs (plus de 2), décomptés via `CurrentPhase != DefPhase.Finished`**)
-  - Carré
-  - Prêtre
-  - Valet
-
-### Fin de Phase 2 : Le Talent
-- Phase 2 se termine quand **la main du joueur est vide** (la Pioche étant déjà épuisée depuis la fin de Phase 1)
-- **Transition vers Phase 3** (La Chance) — voir la section « Déclenchement » sous « Phase 3 : La Chance (The Luck) »
-
----
-
-## Phase 3 : La Chance (The Luck)
-
-### Déclenchement
-- La Phase 3 se déclenche quand **la main du joueur ET les cartes Face Découverte (Couche 2) sont vides** (Phase 2 entièrement terminée).
-
-### Mécanique de révélation
-- Le joueur possède **3 cartes Face Cachée** (Couche 3).
-- À **son tour uniquement**, il retourne **une seule carte face cachée** (jamais en avance, jamais plusieurs à la fois).
-- La carte retournée est **immédiatement révélée à tous les joueurs**.
-
-### Résolution de la carte révélée 
-- Elle est **posée sur la Pile** (visible de tous, pour permettre l'ajustement stratégique des autres joueurs).
-- **Si la carte respecte la Règle de Pose** (hauteur ≥ carte du dessus, ou règle spéciale applicable) :
-  - Les **effets spéciaux de la carte s'appliquent normalement** (voir ci-dessous pour les exceptions).
-  - Le jeu continue : passage au joueur suivant, ou **Rejeu** si l'effet de la carte le permet.
-- **Si la carte ne respecte pas la Règle de Pose** :
-  - Le joueur **ramasse toute la Pile** et l'ajoute à sa main (comme en Phase 1/2).
-  - Il devra **vider entièrement cette main** (selon les règles habituelles de pose) **avant de pouvoir retourner une nouvelle carte Face Cachée**.
-
-### Effets Spéciaux en Phase 3
-- **Tous les effets spéciaux s'appliquent normalement** aux cartes révélées (Joker de Verre, Joker Noir/Passe, Joker Couleur/Bombe, Carte 2, Doublon, Carré, Prêtre, Valet), **sauf exception explicite ci-dessous**.
-- **Exception — Carte 7 (Don) révélée Face Cachée** :
-  - **Aucun effet de Don n'est déclenché** si le 7 est révélé directement depuis la Couche 3 (Face Cachée).
-  - *Raison* : le Don nécessite de donner une carte de sa main, or à ce stade le joueur n'a pas de main constituée pour ce 7 (effet silencieux).
-  - **Rappel important ** : si un 7 est joué **depuis la main**, il **conserve son effet de Don**, **sauf si c'est la dernière carte de la main du joueur** (aucune carte disponible à donner).
-- Carte 2 — **Interdit de Terminer la Phase 3 sur un (ou plusieurs) 2 que ce soit issue de la main ou de la carte révélée**
-
-### Fin de Phase 3 (pour un joueur)
-- Un joueur **termine la partie** (n'est plus en jeu) dès qu'il n'a **plus aucune carte** : ni en main, ni Face Découverte (déjà toutes jouées normalement), ni Face Cachée.
-- Le jeu continue avec les joueurs restants.
-
-### Fin de Partie
-- Le jeu se termine quand il ne reste **qu'un seul joueur avec des cartes**.
-- Ce dernier joueur est désigné **"Psycko"** (perdant).
-- Détection hors périmètre de Step6_AdvanceTurnResolver : Step6 avance
-  seulement le tour parmi les joueurs actifs restants. C'est GameOrchestrator,
-  après appel à TurnManager, qui constate qu'un seul joueur a
-  CurrentPhase != DefPhase.Finished et déclenche la fin de partie.
-
----
-
-## Core Card Effects & Interactions
-
-### Glass Joker (Joker de Verre)
-- **Transparent** pour :
-  - **Hauteur** : on regarde la carte EN-DESSOUS du Joker de Verre pour déterminer la contrainte applicable.
-  - **Applique la règle active** : ≥ (mode normal) ou ≤ (si un Prêtre a été posé avant dans la chaîne).
-    - *Prêtre* : si un Prêtre précède, la contrainte ≤ traverse le Joker de Verre — la référence de hauteur reste le Prêtre pour le joueur suivant.
-  - **Très restrictif possible** : ex. Joker de Verre posé sur un As → la contrainte devient ≥ As (Très Difficile : jouables = As / 2 / autre Joker).
-  - **Doublon** : compare la hauteur sur deux tours consécutifs via la carte EN-DESSOUS du Joker de Verre — celui-ci est transparent, pas de rupture de chaîne.
-  - **Carré** : s'insère au milieu ou à la fin de la séquence sans interrompre la chaîne (ex. `5♣, 5♦, Joker de Verre, 5♥, 5♠` = Carré valide).
-- **Ne casse jamais les chaînes** (contrairement au Joker Noir).
-- **Aucun effet propre** : jamais de rejeu, jamais de destruction de pile — il se contente de "transmettre" la référence de la carte/contrainte en dessous.
-- **Accepte n'importe quelle hauteur précédente** : peut être posé sur n'importe quelle carte, sans contrainte de ≥/≤.
-
-### Black Joker (Joker Noir / Passe)
-- **Casse toutes les chaînes** : hauteur, Doublon, Carré — aucune référence ne traverse le Joker Noir.
-- Exemple : `[5, Joker Noir, 5]` ≠ Doublon (chaîne cassée).
-- **Agit comme un point de reset** : la carte suivante ouvre une nouvelle contrainte de hauteur libre (comme un nouveau début de pile).
-- Exemple : `[As, Joker Noir, 3]` = reset de la hauteur (le 3 est jouable librement après le Joker Noir, l'As ne compte plus comme référence).
-- **Aucun effet de destruction de pile** — la pile reste en place, seule la continuité des chaînes est interrompue.
-- **Accepte n'importe quelle hauteur précédente** : peut être posé sur n'importe quelle carte, sans contrainte de ≥/≤.
-
-### Joker Couleur (Color / Bombe)
-- **Détruit la pile** : les cartes disparaissent définitivement du jeu (ne sont pas ramassées par le joueur suivant).
-- **Jamais de rejeu** pour celui qui la pose, même s'il lui reste des cartes jouables.
-- **Joueur suivant ouvre une nouvelle pile** : hauteur libre (comme après un Joker Noir).
-- **Accepte n'importe quelle hauteur précédente** : peut être posé sur n'importe quelle carte, sans contrainte de ≥/≤.
----
-
-## Carré & Doublon 
-
-### Principe général
-- Un **coup** = une action de jeu posant 1 à 4 cartes de **même hauteur** simultanément.
-- Carré et Doublon se détectent en analysant la **pile entière** (cumul de coups consécutifs de même hauteur), pas uniquement le dernier coup isolé.
-- **Ordre de priorité de vérification à chaque coup : Carré d'abord, Doublon ensuite.**
-  - Si le cumul de cartes de même hauteur atteint 4 (ou plus, cas futur PowerCards) → **Carré**, le Doublon ne s'applique pas sur ce coup.
-  - Sinon, si le cumul est ≥ 2 (et < 4) → **Doublon**.
-- **Joker de Verre transparent** : ignoré dans le comptage cumulatif — la comparaison de hauteur se fait toujours avec la dernière carte/coup **avant** le Joker de Verre.
-- **Joker Noir casse tout** : remet le cumul à zéro, aucune chaîne (Carré ou Doublon) ne traverse un Joker Noir.
-
-### Carré (Quad)
-- Se construit par **cumul de cartes de même hauteur sur plusieurs coups consécutifs** (jusqu'à 5 coups max dans le deck actuel, le Joker de Verre transparent pouvant s'insérer dans la chaîne sans compter comme une carte de même hauteur : 1+1+1+1, 2+1+1, 2+2, 3+1, 2+1+1(Joker Verre transparent), etc.).
-- **Validé dès que le cumul atteint 4**, peu importe la répartition des coups — y compris quand un coup de 2 ou 3 cartes fait franchir directement le seuil de 4 (ex. cumul=2 puis un coup de 2 cartes → cumul=4 → Carré direct, pas de Doublon sur ce coup).
-- **Un coup de 4 cartes d'un seul coup valide immédiatement un Carré.**
-- **Futur (PowerCards)** : validé dès que le seuil de 4 est atteint/franchi, peu importe le total final.
-- **Effet** : pile détruite, le joueur qui complète le Carré rejoue, ouvre une nouvelle pile (hauteur libre).
-- **Cas limite — Si le joueur complète le Carré avec sa dernière carte** : il ne rejoue pas, contrairement au cas normal — il gagne sa partie (transition vers Finished) et c'est le joueur suivant qui joue sur la nouvelle pile. Pas de rejeu pour un joueur qui n'a plus de cartes.
-- **Reste actif même à ≤2 joueurs.**
-
-### Doublon (Pair / Skip)
-- **Chaque coup joué sur la même hauteur que le dernier coup de la pile** (ou l'avant-dernier si un Joker de Verre s'intercale), **et qui ne complète pas un Carré**, redéclenche un Doublon.
-- Se répète à **chaque** coup consécutif de même hauteur (cumul 2 ou 3), sautant à chaque fois le joueur suivant — jusqu'à ce que : le cumul atteigne 4 (→ Carré, priorité), qu'un Joker Noir casse la chaîne, ou qu'une autre hauteur soit jouée.
-- **Joker de Verre transparent** : ne casse pas la chaîne, comparaison sautant par-dessus lui.
-- **Joker Noir casse la chaîne** : remet tout à zéro immédiatement.
-- **Doublon actif à partir de 3 joueurs actifs (plus de 2), décomptés via `CurrentPhase != DefPhase.Finished` ; désactivé à 2 joueurs actifs ou moins.** Le Carré reste actif à 2 joueurs ou moins.
-### Source d'autorité — décompte des joueurs actifs
-- Le seuil de 2 joueurs ou moins (Doublon désactivé, Carré/Don toujours actifs)
-se calcule exclusivement sur le nombre de joueurs encore actifs, comptés via
-`CurrentPhase != DefPhase.Finished`.
-- Ne jamais utiliser Players.Count brut : ce compte inclut les joueurs déjà
-Finished (ayant gagné leur partie), ce qui fausserait le seuil une fois des
-joueurs éliminés en cours de partie.
-- **Granularité du Doublon** : Le Doublon compare le Play courant au Play précédent (niveau coup, pas niveau carte). Un Play multi-cartes (ex. 2×5) ne peut jamais être un Doublon avec lui-même. Il n'y a Doublon que si sa hauteur effective égale celle du Play précédent. Sur pile vide, aucun Doublon n'est possible (pas de Play précédent).
-
-### **Exemple**
-J1 : Dame              → rien (première carte de la chaîne)
-J2 : Dame (cumul=2)    → Doublon ! J3 sauté
-J4 : Dame (cumul=3)    → Doublon ! J1 sauté
-J2 : Dame (cumul=4)    → Carré ! (vérifié avant Doublon) Pile détruite, J2 rejoue, nouvelle pile ouverte
-
-### **Exemple complémentaire (coup multi-cartes qui saute directement au Carré)**
-J1 : Dame (cumul=1)         → rien
-J2 : Dame (cumul=2)         → Doublon ! J3 sauté
-J4 : 2x Dame (cumul=4)      → Carré ! (priorité sur Doublon) Pile détruite, J4 rejoue
-
-- **Traversée Doublon/Carré par type de Joker** :
-  - Joker de Verre : transparent — traverse sans rompre la chaîne Doublon/Carré, la comparaison continue avec la carte/le Play en-dessous.
-  - Joker Noir : réinitialise hauteur et contrainte — rompt la chaîne. Une carte posée juste après ne peut pas former de Doublon avec ce qui précède le Joker Noir.
-  - Joker Couleur/Bombe : détruit la Pile — rupture totale, équivalent à repartir de pile vide.
-
----
-
-## Jack (Valet)
-
-### Effet de base
-- Le Valet **change le sens de jeu**.
-- Après la pose d'un Valet, l'ordre des joueurs s'inverse pour tous les tours suivants.
-- Un deuxième Valet posé ultérieurement **réinverse** le sens (retour au sens initial).
-
-### Position hiérarchique
-- **Prêtre < Valet < Cavalier**
-
-### Interaction avec Doublon (Valet sur Valet)
-- Si un joueur pose un Valet alors que le dernier Valet posé était sur la pile précédente (deux Valets consécutifs dans la chaîne), c'est un **Doublon** → **le joueur suivant est sauté**.
-- **Le changement de sens a lieu AVANT le Doublon.**
-- Le sens reste inversé après le skip.
-
-### Interaction avec Carré (4 Valets consécutifs)
-- **4 Valets enchaînés consécutivement** (via la chaîne de Doublons, en traversant les skips) déclenchent un **Carré**.
-- **Pile détruite** → le joueur qui complète le Carré rejoue/ouvre une nouvelle pile.
-- Le sens de jeu **reste celui en vigueur** après la destruction (pas de réinitialisation automatique).
-
-### Transparence du Joker de Verre avec Valet
-- Un Joker de Verre posé après un Valet ne rompt pas le changement de sens en cours.
-- Le Joker de Verre est transparent pour la chaîne des Valets.
-
-### Durée de vie du changement de sens
-- Le changement de sens persiste **jusqu'à la pose d'un nouveau Valet** (qui le réinverse).
-
----
-
-## 7 Card (Don / Gift) — Clarifications Verrouillées
-
-### Effet de base
-- Quand un joueur pose un **7**, il doit faire un **Don** : donner une carte de son choix à un adversaire de son choix.
-- Le 7 reste en jeu sur la pile après avoir été posé.
-- Le joueur suivant doit ensuite jouer **≥ 7** (règle normale de hauteur).
-- On ne peut pas faire de don à un joueur qui a fini sa partie.
-
-### Condition d'applicabilité du Don
-
-#### Phase 1 — Si un joueur n'a que 3 cartes en main
-- Le joueur pose un **7** → doit **piocher avant de faire son don** → fait le Don → repiocher à la fin de son tour.
-
-#### Phase 1 → Phase 2 (transition critique)
-- Si le joueur pose un **7 comme dernière carte de Phase 1**, il ramasse d'abord ses cartes **Phase 2** (face découverte), qui deviennent sa nouvelle main.
-- **Après** avoir ramassé ses cartes Phase 2, il a alors une main remplie → le **Don est applicable**.
-- Ordre d'exécution exact : pose 7 → ramasse Phase 2 → fait le Don → attend son prochain tour en Phase 2.
-
-#### Phase 2 → Phase 3 (transition)
-- Si le joueur pose un **7 comme dernière carte de Phase 2**, il **passe à Phase 3**.
-- À ce moment il n'a plus de main (cartes Phase 2 épuisées, cartes Phase 3 face cachée pas encore en main).
-- **Le Don n'est pas applicable** (pas de cartes à donner).
-- Le 7 reste simplement sur la pile sans effet.
-
-### Exception — Carte 7 en Phase 3 (Face Cachée vs. Main)
-
-En Phase 3, un joueur dispose de deux sources de cartes :
-  • Sa main (Couche 1) — cartes en main, donables
-  • Ses cartes Face Cachée (Couche 3) — révélées directement sur la pile, NON donables
-
-Lorsqu'un joueur pose un 7, le **Cas A est le cas générique** ; les autres cas ci-dessous sont des exceptions.
-
-  **Cas A — cas générique : 7 joué depuis la Main (CardLayer.Hand) en Phase 3** :
-    • Le Don s'applique normalement.
-
-  **Cas B — exception : 7 révélé depuis Face Cachée (CardLayer.FaceDown) en Phase 3** :
-    • AUCUN DON n'est déclenché (effet silencieux).
-    • Raison : Une carte Face Cachée n'a jamais transité par la main du joueur
-      — elle est révélée directement sur la pile. Il n'existe donc aucune main
-      « constituée pour ce 7 » à partir de laquelle on pourrait donner.
-
-Cette distinction s'exprime via :
-  • play.SourceLayer == CardLayer.Hand   → Don possible (si main non vide)
-  • play.SourceLayer == CardLayer.FaceDown → Don impossible (effet silencieux)
-
-**Corollaire critique** : Un joueur en Phase 3 ne peut JAMAIS donner une carte
-Face Cachée, même s'il en a en Couche 3. Il ne peut donner que des cartes de sa
-main reconstituée.
-
-#### Cas général (pas de transition de phase)
-- Le Don n'est possible **que si le joueur a encore des cartes en main** au moment de poser le 7.
-- Si le joueur n'a plus de cartes en main après avoir posé le 7 et ne peut pas en récupérer (pioche ou cartes Phase 2), le Don **n'est pas applicable** — le 7 reste sur la pile sans effet.
-
-### Applicabilité à 2 joueurs
-- Le Don du 7 reste **applicable même à 2 joueurs restants** (contrairement au Doublon qui se désactive à 2 joueurs).
-
-### Pas de rejeu
-- Le 7 n'entraîne pas de rejeu pour celui qui l'a posé (contrairement au Carré ou au "2").
-
-### Destinataire du Don
-- Le joueur qui pose le 7 choisit le destinataire parmi tous les adversaires restants (y compris ceux en Phase 3), **sauf ceux qui ont déjà gagné**.
-- Le joueur en Phase 3 qui reçoit une carte reste en Phase 3 mais doit se débarrasser de sa main avant de pouvoir retourner une nouvelle carte face cachée.
-
-### Don du 7 — Règle verrouillée (synthèse d'exécution)
-
-Quand le Don est applicable (cf. sections ci-dessus), il est **obligatoire** :
-il ne peut jamais être silencieusement ignoré, ni par le moteur, ni par un
-appelant. Quand il n'est pas applicable (transitions Phase 2→3, main vide sans
-récupération possible, source FaceDown), le 7 reste sur la pile sans effet —
-ce n'est pas une omission mais l'état attendu.
-
-**Contraintes de choix :**
-- Exactement une carte donnée par Don, jamais zéro, jamais plus.
-- Le choix de la carte et du destinataire appartient exclusivement au
-  joueur qui doit donner — jamais deviné, jamais automatisé, jamais de
-  valeur par défaut côté moteur.
-- Une carte FaceDown ne peut jamais être proposée ni acceptée comme objet
-  du Don (cohérent avec le Cas B ci-dessus : ces cartes n'ont jamais transité
-  par la main).
-- Le refus n'est pas une réponse valide : un Don dû doit être résolu
-  avant que le tour ne puisse se terminer.
-
-**Ordre strict imposé :**
-Reconstruction de main → Don du 7 → résolution Doublon/Carré.
-Le Don s'exécute toujours avant toute résolution de Doublon/Carré, jamais
-après, jamais en parallèle.
-
-**Séparation des responsabilités :**
-Le moteur (Core) ne connaît que l'intention "Don requis" et l'exécution du
-transfert une fois le choix fourni. Il ne contient et ne contiendra jamais
-de stratégie de sélection automatique — celle-ci relève exclusivement de
-la couche Bots (stratégie explicite, jamais une valeur par défaut du
-moteur) ou de la Présentation (choix humain).
-
----
-
-## 2 Card (La Fermeture / The Closure) — Clarifications Verrouillées
-
-### Effet de base
-- **Détruit la pile** : toutes les cartes sur la pile disparaissent (comme Bombe).
-- **Rejeu obligatoire** : celui qui pose le 2 ouvre une nouvelle pile.
-
-### Interdit de terminer une phase sur un 2
-- **S'applique dans les 3 phases** : Le Travail (Phase 1), Le Talent (Phase 2), La Chance (Phase 3).
-- **Cas limite — Si c'est la dernière carte du joueur** : le joueur pose son 2 ,**ramasse la pile** et **passe son tour** (y compris le 2 qui vient d'être posé). Pas de destruction, pas de rejeu.
-
-#### Phase 3 spécifiquement
-- Le joueur ne peut pas terminer sur le 2, **que ce soit** :
-  - Sa dernière carte retournée (main vide, cartes cachées épuisées), ou
-  - Sa dernière carte en main (cartes cachées vides).
-
-  ---
-
-## Priest (Prêtre) — Clarifications Verrouillées
-
-### Effet de base
-- Le Prêtre **inverse temporairement la règle de hauteur** pour le joueur suivant uniquement, un seul tour.
-- Mode normal : jouer ≥ sommet de pile.
-- Prêtre posé : le joueur suivant doit jouer ≤ Prêtre.
-- Retour automatique au Mode normal après ce tour.
-
-### Position hiérarchique
-- **10 < Prêtre < Valet**
-- Sous contrainte ≤ Prêtre, un 10 est jouable, un Valet ne l'est pas.
-
-### Enchaînement de Prêtres (Doublon)
-- Si le joueur sous contrainte rejoue un Prêtre, c'est un **Doublon** (deux Prêtres consécutifs dans la chaîne) → **le joueur suivant est sauté**.
-- La contrainte ≤ Prêtre **reste active** pour celui qui joue après le skip.
-- La chaîne de Doublon **persiste à travers les skips** : chaque nouveau Prêtre posé sur un Prêtre précédent redéclenche un Doublon et un nouveau skip, indépendamment de qui a joué entre-temps.
-
-**Exemple 1** : J1 [Prêtre] → J2 [Prêtre] [Doublon, J3 sauté] → J4 [5, retour Mode normal]
-
-**Exemple 2** : J1 [Prêtre] → J2 [Prêtre] [Doublon, J3 sauté] → J4 [Joker de Verre] → J1 [Prêtre] [Doublon, J2 sauté] → J3 [9, retour Mode normal]
-
-### Carré de Prêtres
-- **4 Prêtres enchaînés consécutivement** (via la chaîne de Doublons, en traversant les skips) déclenchent un **Carré**.
-- **Pile détruite** → le joueur qui complète le Carré rejoue/ouvre une nouvelle pile.
-- **La contrainte Prêtre disparaît** avec la pile détruite (retour au Mode normal, pas de contrainte héritée pour la nouvelle pile).
-
-**Exemple validé** : P1 [Prêtre] → P2 [Prêtre] [Doublon, P3 sauté] → P4 [Prêtre] [Doublon, P1 sauté] → P2 [Prêtre] [4ᵉ consécutif → Carré détecté, pile détruite, P2 rejoue]
-
-### Transparence du Joker de Verre sous contrainte Prêtre
-- Un Joker de Verre posé pendant la contrainte ≤ Prêtre est **transparent** — il ne rompt pas la contrainte.
-- La référence de hauteur **reste le Prêtre** pour le joueur suivant.
-- Si un Joker de Verre est joué sur une **Pile Vide** alors le joueur suivant n'a *pas de contrainte*. Il joue ce qu'il veut ou presque (voir autres execptions).
-
-**Exemple validé** : P1 [Prêtre] → P2 [Joker de Verre] → P3 doit jouer ≤ Prêtre.
-
-### Cartes non-Prêtre sous contrainte
-- Toute carte ≤ Prêtre reste jouable normalement pendant la contrainte, sous réserve des autres règles (Doublon/Carré/Bombe/Joker Noir).
-
-### Durée de vie de la contrainte
-- ≤ Prêtre s'applique au tour immédiatement suivant la pose du Prêtre (ou sa relance via un nouveau Prêtre ou Joker de Verre).
-- **Réinitialisée** dès que :
-  - Le tour sous contrainte passe sans nouveau Prêtre, ou
-  - Un Carré / Bombe / Joker Noir détruit la pile.
-
----
-## PowerCards — Système Méta (Hors-Scope V1, Réservé Extension Future)
-
-### Statut
-- **Hors scope des Phases 0→6 actuelles (dont la Phase 6 : tests NUnit généraux et correctifs associés).** Aucune implémentation avant validation complète
-  du Core de base (63 cartes) + Bots + Présentation V1.
-- Réflexion et idées à consigner au fur et à mesure dans **Notion** (liste vivante, non figée).
-
-### Principe général
-- Avant le lancement de la recherche de partie, chaque joueur sélectionne **une PowerCard
-  unique** parmi celles débloquées sur son compte (progression/conditions de déblocage à définir).
-- La PowerCard est **liée au joueur**, pas au deck de la partie — elle n'est **jamais** intégrée
-  à sa main (60+3 cartes du paquet reste inchangé).
-- **Jouable à tout moment durant son tour**, peu importe la phase (1, 2 ou 3).
-- **Non-obligatoire** : un joueur peut terminer la partie (plus de cartes en main/devant lui)
-  sans avoir joué sa PowerCard — elle n'entre pas dans la condition de victoire/défaite.
-
-### Pistes d'effets (non figées, à trancher plus tard)
-- **Piste A — Duplication d'effet existant** : la PowerCard reproduit un effet déjà présent
-  dans le deck de base (Joker de Verre / Noir / Couleur, Prêtre, 2, 7, ou une hauteur forte
-  type Cavalier/Dame/Roi/As). Implémentation plus simple (réutilise les Rules existantes).
-- **Piste B — Effet inédit** : mécanique propre à la PowerCard, sans équivalent dans le deck
-  de base. Exemples en réflexion :
-  - Forcer le joueur suivant à ramasser la pile.
-  - Forçage de coup (ex. le joueur suivant doit jouer 2 cartes d'un coup ou passe son tour).
-- Les deux pistes sont envisagées comme **progression de compte** : effets de plus en plus
-  puissants débloqués à mesure que le joueur monte de niveau.
-
-### Impact anticipé sur l'architecture
-- Le Carré (`Rules/Detection/QuadDetection.cs`) a déjà une note prévoyant un seuil "≥4 peu
-  importe le total final" — anticipant qu'une PowerCard pourrait un jour dupliquer une hauteur
-  et pousser le cumul au-delà de 4 cartes simultanées.
-- Quand implémentées, les PowerCards devront s'intégrer via la couche **Interfaces**
-  (ex. `IPowerCardEffect`) sans casser l'isolation Domain/Rules — à concevoir en session dédiée.
-
-### Prochaine étape
-- Ekinox consigne les idées de PowerCards dans Notion (liste ouverte, brainstorming).
-
-
----
-
-### CardLayer — Provenance d'une Carte jouée
-
-Un Play provient toujours d'UNE SEULE couche du joueur, jamais d'un mélange.
-Enum déclaré dans : Assets/Scripts/Core/Domain/DefLayer.cs (namespace Psycko.Core.Domain)
-
-  • CardLayer.Hand     — Couche 1. Main du joueur. Couche jouable en Phase 1 (Work),
-                         en Phase 2 (Talent, car les FaceUp y sont déjà ramassées en main),
-                         et en Phase 3 (Luck) tant que Hand.Count > 0.
-  • CardLayer.FaceUp   — Couche 2. Cartes Face Découverte posées devant le joueur.
-                         JAMAIS jouable directement : elles sont ramassées EN MAIN
-                         à l'entrée de la Phase 2, puis jouées via CardLayer.Hand.
-  • CardLayer.FaceDown — Couche 3. Cartes Face Cachée, révélées directement sur la pile.
-                         Jouable en Phase 3 (Luck) uniquement, et uniquement si Hand.Count == 0.
-
-Cette information est portée par Play.SourceLayer (Assets/Scripts/Core/Domain/Play.cs,
-`public sealed record Play`), de type CardLayer, valeur par défaut Hand dans les
-factories Create(...) et CreateSingle(...).
-
-Utilité : Certains effets spéciaux (notamment le 7 / Don) dépendent de la provenance
-réelle de la carte, indépendamment de la phase. Une carte révélée depuis FaceDown
-(Phase 3) ne peut pas déclencher un Don, car le joueur n'a pas de main constituée pour ce 7.
-
-#### Qualification effective des couches — qui décide
-
-Aucun Resolver de TurnManager ne décide seul de la couche jouable. La qualification
-relève EXCLUSIVEMENT de Rules/Phase/, via PhaseResolver.IsLayerPlayable(Player, CardLayer)
-(lecture seule, ne modifie jamais Player) :
-
-  Work  (Assets/Scripts/Core/Rules/Phase/WorkPhaseResolver.cs)
-    return layer == CardLayer.Hand && player.Hand.Count > 0;
-    → Hand uniquement. FaceUp et FaceDown ne sont JAMAIS jouables en Phase 1.
-
-  Talent (Assets/Scripts/Core/Rules/Phase/TalentPhaseResolver.cs)
-    return layer == CardLayer.Hand && player.Hand.Count > 0;
-    → Hand uniquement. Les FaceUp ayant été ramassées en main à l'entrée de phase,
-      CardLayer.FaceUp n'est jamais une SourceLayer légale.
-
-  Luck  (Assets/Scripts/Core/Rules/Phase/LuckPhaseResolver.cs)
-    if (player.Hand.Count > 0) return layer == CardLayer.Hand;
-    return layer == CardLayer.FaceDown && player.FaceDown.Count > 0;
-    → EXCLUSIVITÉ MUTUELLE STRICTE : jamais deux couches jouables simultanément.
-      Hand prime toujours (cas d'un Don via 7, ou d'un ramassage de pile en Phase 3).
-
-  Toute autre phase (DefPhase.Finished, ou phase sans resolver enregistré)
-    → aucune couche jouable. Voir CardPlayabilityChecker (Rules/Validation/), qui
-      retourne false si la phase du joueur n'a pas de resolver dans son dictionnaire.
-
-CONSÉQUENCE POUR LES RESOLVERS (Step1→Step6) :
-Valider une SourceLayer signifie TOUJOURS interroger le PhaseResolver de la phase
-courante du joueur — jamais réécrire la condition en dur dans un Step.
-
-#### Invariants de couches (Domain)
-
-Garantis par Player.Create (Assets/Scripts/Core/Domain/Player.cs, classe sealed) :
-  • FaceUp.Count == 3 exactement à la création — sinon ArgumentException.
-  • FaceDown.Count == 3 exactement à la création — sinon ArgumentException.
-  • Hand : aucune contrainte de taille.
-  • CurrentPhase forcée à DefPhase.Work à la création.
-
-Player est immuable : toute évolution passe par WithHand / WithFaceUp / WithFaceDown /
-WithPhase, dont l'appel relève de Services/, jamais de Rules/.
-Propriétés dérivées : HasCards (Hand OU FaceUp OU FaceDown non vide), TotalCardCount.
-
-#### Pose effective — séparation décision / exécution
-
-Step1_PlaceCardsResolver VALIDE une pose, il ne l'EXÉCUTE jamais.
-Il reçoit un état, vérifie (joueur actif, count ≥ 1, rang identique, count ≤ 4,
-SourceLayer qualifiée par le PhaseResolver, hauteur via CardPlayability),
-et retourne un TurnResult dont l'État est IDENTIQUE à l'état d'entrée.
-Anomalie → exception explicite, jamais un état dégradé.
-
-Le retrait réel des cartes de la couche source et leur ajout à la Pile relèvent
-d'un unique appel IGameStateCommand.PlayCards(play), émis par GameOrchestrator
-APRÈS validation. C'est GameOrchestrator qui lit play.SourceLayer pour savoir
-de quelle couche retirer les cartes — Hand en Phases 1 et 2, Hand ou FaceDown
-en Phase 3 selon l'exclusivité mutuelle ci-dessus.
-
-Corollaire : aucun Step ne doit jamais retirer, déplacer ou ajouter une carte.
-Si un Step a besoin d'exprimer une pose, il la DÉCRIT dans son TurnResult ;
-GameOrchestrator l'APPLIQUE.
-
----
-
-### Ordre Strict d'Application des Effets
-
-Lorsqu'un joueur commence son tour, la séquence orchestrée par TurnManager respecte 
-cet ordre IMMUABLE (chaque étape reçoit l'état du précédent, jamais de mutation locale).
-
-    0. RAMASSAGE WORK/TALENT (branche alternative, pas une étape de la séquence de pose) :
-     - Cette règle s'applique exclusivement aux phases **Work (Phase 1)** et
-       **Talent (Phase 2)**. Elle ne s'applique pas à la phase **Luck (Phase 3)**.
-     - En **début de tour** (`BeginTurn`), avant que le joueur actif ne propose un coup,
-       `TurnManager` vérifie `HasAnyPlayableCard`.
-     - Si `HasAnyPlayableCard == false`, `TurnManager.BeginTurn(state)` décide un
-       ramassage forcé. `GameOrchestrator` exécute ensuite la décision en appelant
-       `ResolvePickup(state, playerId)` puis `PickUpPile(playerIndex)`.
-     - Si `HasAnyPlayableCard == true`, aucun ramassage forcé n'est décidé à ce stade.
-       Le joueur peut toutefois demander explicitement un ramassage volontaire via le
-       bouton **"Ramasser"** côté Présentation pendant qu'il choisit ses cartes.
-     - La séquence POSE→JOUEUR SUIVANT (étapes 1 à 6 ci-dessous)
-       n'est PAS exécutée : le tour se termine directement sur JOUEUR SUIVANT.
-
-  Si le joueur pose une ou plusieurs cartes, l'ordre suivant DOIT être respecté
-  (c'est le rôle de TurnManager) :
-
-  **Chaîne Step1-6 (exécutée uniquement si pas de ramassage) :**
-
-  1. POSE (Step1_PlaceCardsResolver) :
-     - Valide le coup via Rules/ (IGameStateQuery en lecture seule)
-     - Aucune mutation (state retourné = state reçu)
-     - Lève exception si coup invalide
-     - GameOrchestrator exécute IGameStateCommand.PlayCards(play) 
-       avant Step2, produisant un nouvel état avec cartes en Pile
-  
-  2. RECONSTRUCTION (Step2_ReconstructionResolver) :
-     - Reçoit state avec cartes déjà en Pile
-     - DrawCards (pioche si main < 3 et pioche non épuisée)
-     - AdvancePlayerPhase + ramassage des FaceUp (transition Phase 1→2 uniquement)
-     - Ré-pioche si main < 3 et pioche non épuisée après ramassage
-  
-  3. EFFETS SPÉCIAUX (Step3_CardEffectsResolver) :
-     - Résout les effets via Step3_CardEffectsResolver.Resolve(state, play).
-     - Retourne toujours des valeurs concrètes non-null pour NextConstraint,
-     NextRefRank et NextDirection (switch/default exhaustif).
-     - TurnManager chaîne WithState, WithNextConstraint, WithNextDirection,
-     WithDestroysPile, WithGrantsReplay, WithRequiresGiftResolution.
-     - Si RequiresGiftResolution == true → retour immédiat (pas de ResolveRemainder).
-     GameOrchestrator résout alors le Don du 7 via IGameStateCommand, puis
-     rappelle TurnManager.ResolveRemainder(result, play) pour reprendre à Step4.
-     - Sinon → appel direct de ResolveRemainder(result, play).
-  
-  4. RE-PIOCHE FINALE (Step4_FinalDrawResolver) :
-     - Ré-pioche si main < 3 et pioche non épuisée (après Don le cas échéant)
-  
-  5. EFFETS DE PILE (Step5_PileEffectsResolver) :
-     - Évaluation Doublon/Carré en relisant Pile.Cards
-     - Doublon → skip du joueur suivant
-     - Carré → destruction de la pile + rejeu du poseur
-  
-  6. AVANCEMENT DU TOUR (Step6_AdvanceTurnResolver) :
-     - Recherche ancrée sur ActivePlayerIndex courant, avance selon Direction
-       (PlayDirection.Clockwise / CounterClockwise).
-     - Ne compte et ne s'arrête que sur un joueur actif
-       (CurrentPhase != DefPhase.Finished) ; les joueurs Finished sont
-       traversés sans jamais être ciblés comme "prochain joueur".
-     - Replay : le joueur actif rejoue (aucun avancement).
-     - SkipNext : saute exactement UN joueur actif supplémentaire dans le
-       sens courant (jamais un joueur Finished, qui ne compte pas comme le
-       joueur sauté).
-     - Ne détecte JAMAIS la fin de partie : cette responsabilité revient
-       exclusivement à GameOrchestrator (voir la section « Fin de Partie »).
- 
-⚠️ CRITÈRE : Interroger un handler d'effet de main (ex. SevenHandler) à l'étape 1 
-(avant reconstitution) produirait des Dons silencieux à tort. Un 7 en dernière carte 
-doit permettre au joueur de donner la carte qu'il vient de piocher à l'étape 2.
-
-⚠️ CRITÈRE RAMASSAGE : Le ramassage (forcé ou volontaire) est une branche exclusive 
-qui court-circuite entièrement les étapes 1 à 6. TurnManager doit trancher 
-"le joueur ramasse-t-il ?" AVANT d'entrer dans la séquence POSE, jamais après.
-
-### Règle verrouillée — Ramassage en phases Work/Talent
-
-Elle concerne uniquement les phases **Work** et **Talent**. La phase **Luck** possède
-une mécanique distincte, décrite dans la section « Exclusion explicite de Luck » ci-dessous.
-
-- **Décision du ramassage forcé** :
-  `TurnManager.BeginTurn(state)` est appelé au début du tour, avant toute proposition
-  de coup. Il retourne un `PickupResolution` en lecture seule et vérifie
-  `HasAnyPlayableCard`. Le ramassage forcé est décidé uniquement en phases Work/Talent
-  lorsque cette propriété vaut `false`. L'exécution appartient à `GameOrchestrator`.
-
-- **Ramassage volontaire** :
-  si le joueur possède au moins une carte jouable, un ramassage volontaire reste
-  possible via une action explicite de la Présentation, par exemple le bouton
-  **"Ramasser"**. Cette action est exposée par `GameOrchestrator.RequestPickup(GameState state, int playerId)`
-(statique, public). Qu'il soit volontaire (via RequestPickup) ou forcé (via ApplyPlay en
-cas d'absence de coup jouable), le ramassage converge vers la même séquence exécutée
-par `ExecutePickup` : rejet de NotYourTurn / PlayerFinished / GameAlreadyOver, puis
-`PickUpPile(seatIndex)` → `SetConstraint(Normal, Three)` → avancement Step6, direction
-inchangée.
-
-- **Découpage de `TurnManager`** :
-  `BeginTurn(state)` et `ResolvePickup(state, playerId)` retournent un
-  `PickupResolution` en lecture seule ; `ApplyPlay(state, play, playerIndex) applique la chaîne
-  de pose, `ResolveRemainder` reprend la chaîne
-  après la résolution du Don. `Step0_PickupResolver` est supprimé : la chaîne est
-  désormais **Step1→Step6**. `PickupResolution.cs` vit dans `Services/Turn/`.
-
-- **Orchestration d'un ramassage** :
-  `GameOrchestrator.ApplyPlay(state, play, playerIndex)` ne gère plus que la pose de
-  carte. Le ramassage volontaire est une API dédiée : `GameOrchestrator.RequestPickup
-  (state, playerId)` (statique). Les deux chemins (forcé via BeginTurn dans ApplyPlay,
-  ou volontaire via RequestPickup) convergent vers la même séquence, exécutée par
-  `ExecutePickup` : `PickUpPile(seatIndex)`, puis `SetConstraint(Normal, Three)`, puis
-  l'avancement de Step6, sans modifier la direction. Aucun enchaînement de ramassages
-  forcés n'est possible : après un ramassage, le joueur suivant a une pile vide et peut
-  toujours jouer.
-
-- **Résultat exposé à la Présentation** :
-  `PlayResult` expose `ForcedPickupPlayerIds` en `IReadOnlyList<int>` ; la collection
-  n'est jamais `null`. `Accepted` accepte une liste optionnelle.
-
-- **Exclusion explicite de Luck** :
-  cette règle ne couvre pas la phase Luck. En Luck, le joueur choisit une carte
-  FaceDown à l'aveugle ; la carte est révélée et rendue visible à tous les joueurs,
-  puis, si elle n'est pas jouable, la pile est ramassée et la carte révélée est
-  fusionnée dans la main. Cette mécanique est distincte du ramassage forcé au début du tour et relève de
-  `ApplyBlindPlay`. Elle ne doit pas être mélangée avec `BeginTurn`, qui s'applique
-  uniquement aux phases Work/Talent.
-
-✅  [RÉSOLU – Step3] Fusion des drapeaux Step2/Step3
-Le TurnManager.ApplyPlay n'écrase plus silencieusement les intentions de Step3.
-Chaque intention (NextConstraint, NextRefRank, NextDirection, DestroysPile,
-GrantsReplay, RequiresGiftResolution) est portée par un With... dédié.
-Aucune fusion OR n'était nécessaire ici car Step2 et Step3 n'exposent pas
-les mêmes drapeaux en conflit.
-
-✅ [RÉSOLU – Step5 implémenté] Fusion Step3/Step5
-Step5_PileEffectsResolver est implémenté (Doublon/Carré). Signature :
-Resolve(GameState state, Play play, TurnResult incomingResult) — particularité
-volontaire par rapport aux autres Steps, car Step5 doit fusionner son propre
-Replay (cas Carré) avec le GrantsReplay déjà porté par incomingResult (issu de
-Step3, ex. rejeu du Valet). Le TurnResult retourné par Step5 repart de
-incomingResult et applique la fusion par OR logique explicite :
-.WithReplay(incomingResult.GrantsReplay || step5Replay) — JAMAIS par
-écrasement séquentiel via WithState. Même classe de risque que celle déjà corrigée pour Step2/Step3 : perte silencieuse d'un drapeau de rejeu si les deux Steps l'activent indépendamment. step5Replay est une projection OR (poseur.HasCards || DrawCount>0 || FinalReconstruction.DrawCount>0), fusionnée ensuite avec GrantsReplay. Cette projection est distincte de la fusion Step3/Step5 documentée ici, qui reste inchangée.
-
----
-
-### Contrat des Handlers Rules/SpecialCards/
-
-Tous les handlers SpecialCards (SevenHandler, TwoHandler, JackHandler, PriestHandler) 
-respectent l'interface uniforme suivante :
-
-  • (HeightConstraint Mode, DefRank RefRank) ResolveConstraint(IGameStateQuery state)
-    Retourne la contrainte imposée par ce coup. Jamais null : une pile vide 
-    s'exprime par (Normal, Three).
-
-  • PlayDirection ResolveDirection(IGameStateQuery state)
-    Retourne le sens de jeu après ce coup (identique à state.Direction sauf Valet).
-
-  • bool DestroysPile
-    Propriété statique : true si ce coup détruit la pile courante.
-
-  • bool GrantsReplay
-    Propriété statique : true si le poseur rejoue après ce coup.
-
-  • [Membres spécifiques au handler]
-    Ajoutés uniquement si l'effet l'exige (ex. TwoHandler.ResolveReplayingPlayer(), 
-    SevenHandler.IsGiftTriggered()).
-
-Chaque handler est une classe statique, jamais instancié. Il reçoit toujours 
-IGameStateQuery (lecture seule), jamais le type concret GameState.
-
-Les handlers DÉCLARENT les effets (« un Don est dû »), ils ne les APPLIQUENT jamais.
-L'application relève de Rules/Phase (PhaseResolver) ou de Services/.
----
-
-### Priorité et Imbrication des Effets
-
-Lorsque plusieurs effets sont possibles sur le même coup (ex. Carré + effet spécial 
-d'une carte), l'ordre de priorité est :
-
-  1. Effets spéciaux (Prêtre, 2, 7, Joker de Verre, etc.)
-  2. Détection Carré (≥ 4 cartes de même hauteur) → Destruction pile + rejeu
-  3. Détection Doublon (≥ 2 cartes de même hauteur) → Skip joueur suivant
-
-Note : Ces trois évaluations se font sur la MÊME pile avant de passer au tour suivant.
-Seule la Carré interrompt la chaîne Doublon et réinitialise la pile.
-
----
-
-### Contrat des PhaseResolver (Rules/Phase/)
-
-Chaque phase (Work, Talent, Luck) est représentée par une classe scellée (`sealed`)
-héritant de `PhaseResolver` (abstrait). Contrat commun :
-
-  • DefPhase Phase { get; }
-    Phase représentée par ce resolver.
-
-  • bool IsLayerPlayable(Player player, CardLayer layer)
-    Répond : cette couche est-elle jouable pour ce joueur, à l'instant T ?
-    Ne modifie jamais Player. Lecture seule.
-
-  • bool ShouldTransitionToNextPhase(Player player)
-    Répond : faut-il transitionner vers la phase suivante, à l'instant T ?
-    Ne réalise jamais la transition (pas de WithPhase/WithHand/etc.).
-
-  • DefPhase NextPhase { get; }
-    Phase suivante si ShouldTransitionToNextPhase retourne true.
-
-RÈGLES VERROUILLÉES PAR PHASE :
-
-  Work (Phase 1) :
-    - Seule Hand est jouable.
-    - Transition → Talent quand Hand.Count == 0.
-    - INVARIANT (garanti par TurnManager) :
-      cette méthode est appelée APRÈS re-pioche (étape 2 de l'Ordre Strict).
-      Hand.Count == 0 implique donc pioche épuisée par construction.
-
-  Talent (Phase 2) :
-    - Seule Hand est jouable (FaceUp déjà ramassées en main à l'entrée de phase).
-    - Transition → Luck quand Hand.Count == 0.
-
-  Luck (Phase 3) :
-    - Exclusivité mutuelle stricte : si Hand.Count > 0 → seule Hand jouable ;
-      sinon → seule FaceDown jouable (jamais les deux simultanément).
-    - Transition → Finished quand !player.HasCards (Hand, FaceUp, FaceDown tous vides).
-
-Aucun resolver n'appelle TurnManager, GameOrchestrator, ni aucun handler
-SpecialCards — dépendance strictement unidirectionnelle :
-TurnManager → PhaseResolver (jamais l'inverse).
-
-Aucun effet spécial n'est câblé ici (SevenHandler, TwoHandler, etc.) —
-ces resolvers sont purement déclaratifs.
-
-## Convention de compilation — Nullable reference types
-
-Le nullable reference context est **désactivé globalement** dans tout le
-projet via `Assets/csc.rsp` (`-nullable:disable`). Cette règle est la source
-unique de vérité pour éviter toute divergence de diagnostics entre Unity et
-VS Code/OmniSharp.
-
-- Ne jamais utiliser `?` sur un type référence (ex : `GameState?`,
-  `IReadOnlyList<int>?`) dans le code Core/Bots/Presentation.
-- L'utilisation de `?` reste valide et attendue sur les **value types**
-  (`enum`, `struct`) via `Nullable<T>` classique (ex : `PlayRejectionReason?`,
-  `TurnResult?`), car indépendant du nullable reference context.
-- Toute réactivation future du nullable reference context doit être une
-  décision explicite, documentée ici, et appliquée de façon uniforme à tout
-  le projet (jamais fichier par fichier).
+# Psycko — règles de travail verrouillées
+
+## 1. Hiérarchie documentaire et cadre
+
+- Notion = source of truth between sessions; if Notion and CLAUDE.md conflict, CLAUDE.md wins (locked); if Notion and code conflict, code wins; update Notion right after each merge.
+- `CLAUDE.md` fixe les règles verrouillées pour l’exécution. `ARCHITECTURE.md` décrit les dossiers, noms de fichiers, contrats et événements.
+- Ne jamais corriger silencieusement une divergence. Vérifier si elle concerne une règle verrouillée ou le code effectivement livré, puis mettre à jour Notion après le merge.
+- Dépôt : https://github.com/HashCtrlShift/Psycko. `v0-legacy` est une archive : ne jamais fusionner ce tag.
+- Vocabulaire : Phase = Travail, Talent, Chance ; Étape = plan de développement ; Palier = groupe de tickets.
+
+## 2. Projet, stack et outils
+
+- Psycko est un jeu de cartes compétitif en ligne, lancé en français en France ; plateformes prévues : Android puis PC via Steam. iOS est reporté.
+- Unity 6000.3.19f1 LTS, gabarit 2D Universel (URP), C#, Photon Fusion 2.x, PlayFab ; achats via Unity IAP sur Android et système de paiement Steam sur PC.
+- Éditeur : VS Code avec C# Dev Kit et extension Unity. Versioning : Git, GitHub et GitHub Desktop.
+- Tests : NUnit EditMode et Unity Code Coverage. Simulation : console dotnet `Tools/PsyckoConsole/`, plus application Unity locale. Le Core partagé compile dans Unity et avec dotnet.
+- Outils graphiques : Figma, Inkscape et GIMP. Fichier Figma « Psycko » : `XY8CweX7ldWJPqZ3YAiWqH` (maquettes des écrans de menu ; la table de jeu se règle dans Unity).
+- Ne pas changer la version Unity en cours de phase ; l’équipe utilise la même version.
+- Les achats ne touchent qu’aux cosmétiques, jamais aux règles. Les PowerCards ne sont pas à vendre : elles se débloquent par l’ELO uniquement.
+
+## 3. Couches, dépendances et frontières
+
+- **Domain** : modèles immuables en C# pur ; aucune dépendance.
+- **Rules** : services métier, C# pur, dépend de Domain ; une responsabilité métier par fichier.
+- **Interfaces** : contrats Core ↔ Bots ↔ Présentation, appuyés sur les modèles du Core.
+- **Core** regroupe Domain, Rules, Interfaces, événements, journaux et services ; aucun `UnityEngine`, Photon ou code de présentation. Il compile seul et la console dotnet partage ses fichiers.
+- **Bots** : C# pur, dépend du Core uniquement. `RandomBot` est le seul bot de base et le seul bot de remplacement. Ne pas créer `BasisBot` ni `DiscardBot`.
+- **Progression** : assembly C# pur `Psycko.Progression`, dépend du Core, sans dépendance Unity ; dossier créé vide au Palier 0, contenu réalisé au Palier 5.
+- **Présentation** : Unity 2D, utilise Core et Bots par leurs contrats. Zéro logique de jeu : afficher l’état du Core, transmettre des intentions et réagir aux événements, sans recalculer de règle.
+- Une Assembly Definition par couche (Core, Bots, Presentation, Progression, Tests) ; interdire les dépendances inverses. Le sens général est Présentation → Bots → Core.
+- Les dossiers et assemblies Réseau et Serveur dédié ne sont créés qu’au Palier 5. Photon reste une couche externe et le Core ne connaît pas Photon.
+
+### Conventions de code
+
+- Modèles de domaine immuables ; noms explicites ; éviter les classes fourre-tout.
+- Une responsabilité métier par fichier. Le découpage des règles suit les familles du GDD et de `ARCHITECTURE.md` (`Setup/`, `Validation/`, `Detection/`, `Phase/`, `Pickup/`, `SpecialCards/`, `Jokers/`, `Trump/`, `PowerCards/`, `Activity/`).
+- Chaque service métier a une responsabilité unique ; les Services du Core assemblent les règles au lieu de réimplémenter les effets.
+- Les règles et contrats sont en C# pur. Les conventions de formatage communes sont celles du `.editorconfig` partagé.
+- Aucun texte de présentation dans le Core : seulement identifiants, données et événements ; la Présentation associe les événements à des clés de texte et animations.
+- `GameConfig` immuable décrit les paramètres d’une partie ; `MatchType` distingue Classée, Personnalisée et Entraînement. Le catalogue des configurations classées est `RankedConfigCatalog`.
+- Le journal se nomme `Logs/`, pas `Replay/` ; les types prévus sont `GameLog`, `GameLogWriter`, `GameLogReader` et `GameReplayer`.
+- Les contrats Core nommés dans l’architecture sont `IGameStateQuery`, `IGameStateCommand`, `ICardPlayabilityChecker`, `IPlayerAgent`, `IRandomSource` et `IGameEventSink`.
+- Dans les règles, noms de services et fichiers distincts identifient les responsabilités (par exemple `SevenHandler`, `TwoHandler`, `JackHandler`, `PriestHandler`). Ne pas fusionner les responsabilités dans un service généraliste.
+- Les assemblies isolent Core, Bots, Presentation, Progression et Tests ; Unity doit empêcher les références inverses.
+
+## 4. Données de cartes et composition
+
+- Rangs, du plus bas au plus haut : 3, 4, 5, 6, 7, 8, 9, 10, Prêtre, Valet, Cavalier, Dame, Roi, As, 2. Le 2 est le plus haut en ordre normal.
+- Deck normal : **64 cartes** = 60 cartes (4 couleurs × 15 rangs) et 4 Jokers : Verre, Noir/Passe, Bombe et Inversion.
+- Deck avec Atouts : **80 cartes** = deck normal + 15 Atouts (cinquième couleur, 15 rangs) + Joker Switch.
+- Modes : Classique = deck normal ; Atout = deck avec Atouts ; PowerCard = Classique avec une PowerCard par joueur ; Total = Atouts et PowerCards avec les cartes normales.
+- PowerCards : une par joueur dans les modes concernés, **hors deck et hors Main**. Zone distincte ; ne pas les compter dans la composition du deck ou de la Main.
+- Un coup contient une ou plusieurs cartes de même hauteur : quatre au plus, cinq au plus avec un Atout dans les modes Atout et Total. Un Joker se joue seul, jamais dans un coup multi-cartes.
+- La sélection des cartes fixe l’ordre de pose ; la dernière carte posée fait foi pour la contrainte suivante.
+- Les couleurs sont cosmétiques, sauf départage du premier joueur. Les Atouts et Jokers ne comptent pas, sauf cas particulier du GDD où aucun joueur n’a de carte normale en Main.
+- Les zones d’un joueur sont Main, FaceUp, FaceDown et, seulement en modes PowerCard/Total, une PowerCard personnelle. Une PowerCard n’est ni une carte Normale ni un Atout.
+- Les joueurs échangent simultanément des cartes entre Main et leurs propres FaceUp, une pour une ; Main reste privée et FaceUp est visible en temps réel par tous.
+- L’ordre couleur pour le premier joueur, à hauteur égale : Pique, Carreau, Trèfle, Cœur. S’il n’existe aucune carte Normale en Main, choisir le plus petit Atout.
+- Ne pas inventer de configuration classée : valeurs par défaut, minimums et maximums sont à fixer après les tests de masse. Les parties personnalisées et entraînements acceptent les configurations que `GameConfigValidator` valide.
+
+## 5. Règles de jeu que le Core doit respecter
+
+1. **Ordre d’un tour** : valider sans muter, poser ; reconstruire la Main/transitionner ; résoudre les effets spéciaux et le Don ; repiocher ou transitionner si requis ; vérifier Carré avant Doublon ; enfin rejouer/sauter puis avancer dans le sens courant.
+2. **Départ** : après l’échange pré-partie, la plus petite hauteur en Main commence ; à égalité, couleurs Pique > Carreau > Trèfle > Cœur. Atouts et Jokers sont ignorés. Si personne n’a de carte normale en Main, le plus petit Atout décide.
+3. **Échange pré-partie** : il se fait à la table, après la distribution, sans changement d’écran. Chaque joueur échange simultanément une carte de sa Main avec une de ses FaceUp ; les échanges conservés à expiration du délai le restent. Le choix d’effet de PowerCard peut être changé à ce moment, selon les déblocages, et devient ensuite fixe.
+4. **Jouabilité de base** : pile vide = toute carte jouable ; sinon hauteur ≥ référence. La contrainte peut être modifiée par le Prêtre, l’Inversion, le verrou Atout ou Switch. Si aucune carte valide ne peut être jouée, ramasser la pile ; ramassage volontaire possible même si un coup légal existe.
+5. **Travail** : seule la Main est jouable. Après pose ou Don, compléter jusqu’à la taille de Main de la configuration si la pioche le permet. La phase finit lorsque Main et pioche sont vides ; les FaceUp deviennent alors la Main de Talent.
+6. **Talent** : les FaceUp deviennent la Main en un bloc ; mêmes règles de jeu que Travail, mais sans pioche. Main vide : passage à Chance.
+7. **Chance** : une FaceDown révélée par tour, uniquement quand Main vide. Si elle est jouable, elle est posée et ses effets s’appliquent ; sinon, ramasser la pile et vider la Main obtenue avant toute autre FaceDown. Une FaceDown n’est jamais donnée. Un 7 révélé depuis FaceDown ne déclenche pas de Don.
+8. **Fin de joueur** : Finished lorsque Main, FaceUp et FaceDown sont vides ; ignorer ce joueur dans l’ordre du tour. La PowerCard est facultative et ne bloque pas la fin.
+9. **7 — Don** : quand applicable, donner une carte choisie de la Main à un adversaire actif choisi ; jamais de FaceDown ni de joueur Finished. Pas de rejeu : le joueur suivant doit respecter la hauteur 7. Résoudre selon les phases et transitions décrites au GDD ; le délai expiré applique le choix par défaut du GDD.
+10. **2 — Fermeture** : détruit la pile et son poseur rejoue. Il est interdit de terminer une phase sur un 2, y compris en révélant une FaceDown : ramasser la pile, 2 inclus, et passer le tour, sans destruction ni rejeu.
+11. **Valet** : inverse durablement le sens après la pose, avant le Doublon. Plusieurs Valets dans un même coup n’inversent qu’une fois ; les Jokers transparents ne brisent pas la chaîne.
+12. **Prêtre** : impose au joueur suivant une hauteur ≤ Prêtre pour un tour. Un Verre transmet cette contrainte ; un Prêtre sur Prêtre maintient la contrainte après le saut. La contrainte disparaît avec la pile.
+13. **Joker Verre** : transparent en hauteur et pour Doublon/Carré ; transmet la contrainte active. Aucun effet propre de destruction ou rejeu.
+14. **Joker Noir/Passe** : casse les chaînes et réinitialise la contrainte ; le suivant joue librement. Pas de destruction ni rejeu.
+15. **Joker Bombe** : détruit la pile sans la ramasser ; son poseur ne rejoue pas, le suivant ouvre une pile libre.
+16. **Joker Inversion** : inverse l’ordre des hauteurs pour la pile entière (le 3 devient le plus fort) ; transparent pour la référence, Doublon et Carré. La pile détruite ou ramassée met fin à l’inversion ; une Inversion sur Inversion annule l’inversion.
+17. **Joker Switch** : en modes Atout et Total seulement, inverse la contrainte de type Normale/Atout en conservant la dernière hauteur ; transparent pour hauteur et chaînes. Sur pile vide, neutre ; Switch sur Switch ré-inverse la contrainte.
+18. **Atouts** : cinquième couleur de 15 rangs, présente en Atout et Total. Verrou applicable au joueur suivant selon le GDD ; Atout-2 seul est jouable sur pile Atout (un 2 normal ne l’est pas). Les règles de hauteur, Prêtre, Jokers et transitions suivent les interactions détaillées au GDD.
+19. **Doublon** : cumul de hauteurs identiques sur la pile ; saute le joueur suivant si le seuil est atteint. Désactivé à deux joueurs actifs ou moins. Carré vérifié avant Doublon.
+20. **Carré** : quatre cartes ou plus de même hauteur dans la chaîne, incluant Atout et Normale de même hauteur ; Verre, Inversion et Switch peuvent être transparents. Détruit la pile et fait rejouer, sauf si le poseur est Finished ; reste actif à deux joueurs.
+21. **PowerCards** : une seule par joueur ; certaines ont effet de pile, les autres sont retirées après effet. Règles/effets selon GDD 10.2 ; choix d’effet via déblocage ELO, définitivement au plus haut ELO atteint en mode PowerCard ou Total. Facultative pour gagner.
+22. **Absent/remplacement** : état Absent non affiché aux autres. Un coup légal est joué par `RandomBot`, jamais un simple passage. À reconnexion, le joueur reprend selon les règles de délai du GDD. L’Absent encore absent est classé derrière les joueurs présents, Psycko compris.
+23. **Classement et fin** : ordre de sortie des joueurs présents ; un seul Psycko si le dernier joueur non sorti est présent. La partie s’arrête lorsqu’il ne reste que des bots. Si tous sont Absents avant une sortie, partie annulée, sans ELO ni succès.
+24. **Plateforme** : Android/PC ne s’affiche jamais aux autres joueurs. L’identifiant de plateforme existe seulement dans l’en-tête du journal et la fiche de partie ; le Core en est ignorant.
+25. **Fin d’une partie** : classement des présents selon leur ordre de sortie ; un bot ne prend pas de place. Un joueur Absent reconnecté est classé selon sa sortie comme joueur présent. Un Absent encore absent est classé derrière tous les présents, Psycko inclus ; aucun Psycko si la partie s’arrête parce qu’il ne reste que des bots.
+26. **Joker de Verre** : une référence de hauteur sous-jacente et la contrainte active sont transmises ; sur pile vide il ne crée aucune contrainte.
+27. **Joker Noir/Passe et Inversion** : Noir ouvre la contrainte au joueur suivant mais n’annule pas l’inversion de rangs en cours ; l’inversion persiste jusqu’à pile vidée.
+28. **Atout** : il peut être joué sur pile vide, après un Atout, à hauteur identique de la dernière carte ou sous contrainte Switch. Le verrou ne concerne que le joueur suivant et se réinitialise selon GDD 9.3.
+29. **Coup multi-cartes** : mêmes hauteurs obligatoires, Jokers jamais combinés ; lorsqu’il y a un Atout, l’ordre choisi par le joueur fixe précisément la carte supérieure.
+30. **Effets et séquence** : le Don du 7 est traité après reconstruction et avant Doublon/Carré. Le Carré est contrôlé avant le Doublon ; la présentation ne choisit pas l’ordre de résolution.
+
+## 6. Déterminisme, événements et données
+
+- Core déterministe : graine fournie et source de hasard injectée pour le mélange uniquement ; aucune lecture d’horloge ni hasard non contrôlé.
+- `RulesVersion` est porté par le Core, l’événement « Début de partie » et l’en-tête du journal. La connexion client/hôte/serveur refuse une version incompatible.
+- Le Core émet identifiants et événements, jamais de texte d’interface. Aucun texte affiché codé en dur ; Unity Localization et clés de traduction sont utilisées côté Présentation.
+- Les événements servent à la Présentation, au journal/rejeu et aux statistiques de console. Ils sont ordonnés ; les versions publiques/privées protègent les cartes privées.
+- Journal JSON rejouable : version, configuration, graine, actions, échanges pré-partie, dons, actions de bots, numéro de tour, zone d’origine, causes de ramassage et pioches. CSV produits depuis le journal ou les fiches selon le besoin.
+- Réseau extérieur au Core. Entraînement : Core local hors réseau ; personnalisé : appareil de l’hôte ; classé : serveur dédié autoritaire. Les mains privées ne sont transmises qu’à leur propriétaire.
+- PlayFab gère comptes, ELO par mode, inventaire et progression. La fonction ELO hébergée calcule et écrit l’ELO ; le client ne fait que lire. Matchmaking classé PlayFab, puis session Photon.
+- Les succès sont cumulés selon le compte et les paliers ; les compteurs (par exemple parties classées jouées) sont incrémentés par le serveur en fin de partie classée, puis comparés aux seuils configurés dans PlayFab. Les succès de partie sont évalués à partir des événements et accordés côté serveur en fin de partie classée terminée. Le Core ne porte aucun compteur.
+- Les succès ne sont jamais validés par le téléphone et ne sont accordés que si la partie classée va à son terme. Une partie abandonnée ou annulée n’accorde pas de succès.
+- Les événements publics/privés et les vues par joueur ne doivent pas révéler les cartes cachées ou les cartes des mains adverses.
+- `IRandomSource` est un contrat du Core destiné au mélange ; il n’est pas un contrat de Présentation.
+- Le tchat utilise des identifiants d’emojis et phrases préécrites, jamais de texte libre ni de règle dans le Core.
+- État Absent, délai expiré, tour joué par RandomBot et reconnexion sont des événements de suivi ; l’état Absent n’est pas montré aux autres.
+
+## 7. Tests et validation
+
+- Palier 1 : compilation du Core dans Unity et `dotnet build`. Aucun test NUnit pendant le développement du Core et des Bots ; consigner les vérifications à effectuer ensuite.
+- Palier 2 : console, scénarios manuels/scriptés et simulations de masse. Exécuter un million de parties par mode et par configuration candidate ; rechercher blocages, boucles infinies, coups illégaux et états invalides ; fixer les configurations par les mesures.
+- Le ticket de scénarios console P1-T56 est supprimé et son identifiant n’est jamais réutilisé. Dans la liste GDD des cas limites, le numéro 25 est libre ; ne pas réattribuer ce numéro.
+- Palier 3 : tests NUnit EditMode du Core et des Bots, après stabilisation par la console. Chaque cas limite actif du GDD doit avoir un test identifié.
+- Couverture cible : au moins 90 % sur le Core avec Unity Code Coverage ; seuil en CI. À partir du Palier 3, tests obligatoires et CI verte avant tout merge.
+- Invariants de simulation : nombre total de cartes constant, aucune carte en double, un seul joueur courant ; mêmes graines donnent les mêmes résultats.
+
+## 8. Tickets, Git et organisation
+
+- Une fonctionnalité = un ticket = les tests associés = un merge. Chaque ticket porte une responsabilité. Identifiants au format `Px-Ty` ; ajout d’un ticket au numéro suivant du Palier, jamais de renumérotation.
+- Ajouter un ✅ devant le titre d’un ticket une fois fusionné. Notion est mis à jour juste après chaque merge.
+- Une branche par ticket (`feature/p1-t12-nom-court`), `main` protégée, sans push direct ; Pull Request liée au ticket et relue par l’autre développeur ; merge squash.
+- `v0-legacy` reste une archive non fusionnée. Chaque ticket, PR et merge est de portée unique.
+- Unity/Git : Visible Meta Files, Force Text, `.meta` versionnés, `.gitignore` Unity, Git LFS pour images/audio/PSD/vidéos, UnityYAMLMerge. Conventions dans `.editorconfig`.
+- Une personne par scène ou prefab à la fois ; ne pas renommer/déplacer un asset sans prévenir. Même version Unity pour toute l’équipe.
+
+## 9. Paliers et critères de sortie
+
+- **Palier 0 — Documents et cadre** : dépôt vide compilable dans Unity et dotnet, CI opérationnelle, `CLAUDE.md` et `ARCHITECTURE.md` reflètent le GDD, outils et assemblies en place.
+- **Palier 1 — Core** : toutes les règles en C# pur ; compile sans erreur ni avertissement dans Unity et `dotnet build`.
+- **Palier 2 — Bots et Console** : un million de parties par mode sans blocage, boucle infinie ni état invalide ; configurations par défaut choisies.
+- **Palier 3 — Tests NUnit** : au moins 90 % de couverture Core, cas limites couverts par test nommé, CI refuse les régressions.
+- **Palier 4 — Présentation locale** : **4A** jeu d’entraînement jouable dans l’éditeur Unity dans les quatre modes et relisible depuis journal ; tous tickets sauf P4-T1, P4-T22 et P4-T28. **4B** builds Android et PC jouables, ces trois tickets (1, 22, 28) réalisés après validation du 4A. Ne pas renuméroter.
+- **Palier 5 — Réseau et backend** : une partie classée complète entre téléphones réels, ELO mis à jour, reconnexion fonctionnelle ; créer ici les dossiers/assemblies réseau et serveur dédié.
+- **Palier 6 — Boutique** : achat de test de bout en bout et cosmétique visible par les autres ; cosmétiques seulement, aucune PowerCard en vente.
+- **Palier 7 — Test fermé** : exigences Google Play remplies, aucun bug bloquant, réglages ELO et temps fixés.
+- **Palier 8 — Lancement** : jeu public sur Google Play en France, stable sous charge réelle ; Steam ensuite selon la feuille de route.
+- **Palier 9 — Après lancement et premiers achats** : premiers achats encaissés et rythme de mise à jour tenu.
+
+## 10. Interdits synthétiques
+
+- Ne pas inverser la priorité documentaire définie en section 1.
+- Ne pas inventer une règle, une configuration, un seuil ni une donnée non décidée ; consulter les sources et placer les vrais points ouverts dans « À trancher ».
+- Ne pas introduire Unity, Photon, interface ou texte affiché dans le Core ; aucune règle de jeu dans la Présentation.
+- Ne jamais exposer les mains privées ni afficher aux autres la plateforme d’un joueur.
+- Ne pas calculer/écrire l’ELO depuis le client ; ne pas accorder succès ou déblocages depuis le seul appareil.
+- Ne pas vendre/récompenser une PowerCard ; ne pas utiliser `BasisBot` ou `DiscardBot` comme bot de base/remplacement.
+- Ne pas fusionner `v0-legacy`, réutiliser P1-T56, renuméroter un ticket ou réattribuer le cas limite 25.
+
+## À TRANCHER
+
+### Configuration et équilibrage
+- Configurations classées par mode, pioche minimale et bornes de joueurs, après simulations de masse.
+- Paramètres de temps indicatifs, après simulations ; facteur K et pénalités ELO éventuelles des Absents, après bêta.
+- Seuils ELO des PowerCards et des Ligues, et nombre de Ligues.
+- Plafond de coups, seuil d’alerte et traitement d’une partie qui atteint ce plafond.
+
+### Réseau, données et conformité
+- Hébergeur du serveur dédié et responsabilité de création/allocation de session après matchmaking.
+- Coût Azure de la fonction ELO hébergée par PlayFab ; comparaison Photon Fusion / Realtime.
+- Conformité RGPD des fiches conservées sans limite, pseudos des journaux et effacement/suppression des données au départ d’un compte.
+- Durée de conservation du journal après mesure console ; 30 jours, un an si signalé ou anormal, reste à confirmer après mesure.
+- Livraison des illustrations téléchargeables des offres limitées.
+
+### Contenu, plateformes et financement
+- Récompenses des succès et ajouts ultérieurs à la liste officielle ; le service et le flux d’obtention sont décrits dans la page Succès.
+- Liste de départ du tchat, contenus gratuits/débloqués/achetés, délai anti-spam et durée d’affichage.
+- Pays de lancement internationaux et vérifications réglementaires.
+- Mise en page commune téléphone/PC ; décision d’utiliser Steam Playtest.
+- Catalogue de lancement, prix des cosmétiques et contenu exclusif offert aux testeurs.
+- Moment et cible des demandes d’aides ; statut juridique, forme de l’investissement, rôles des amis et accord écrit avec l’ami développeur.
