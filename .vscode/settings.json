@@ -60,7 +60,7 @@
         "*.asset": "yaml",
         "*.meta": "yaml",
         "*.prefab": "yaml",
-        "*.unity": "yaml",
+        "*.unity": "yaml"
     },
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.patterns": {
@@ -68,5 +68,6 @@
         "*.slnx": "*.csproj"
     },
     "omnisharp.enableRoslynAnalyzers": true,
-    "omnisharp.useModernNet": true
+    "omnisharp.useModernNet": true,
+    "dotnet.defaultSolution": "PsyckoCloneTest.slnx"
 }
