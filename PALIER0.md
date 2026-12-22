@@ -49,7 +49,7 @@ Plan d'exécution du Palier 0 du projet **Psycko**. Ce fichier est destiné à �
 | P0-T3 | ✅ Écrire `ARCHITECTURE.md` | ✅ Terminé | P0-T1 | Architecture en racine, identique à Notion selon le critère du ticket. |
 | P0-T4 | ✅ Nettoyer le dépôt | ✅ Terminé (à vérifier sur `main`) | P0-T3 | `main` sans ancien code; dossiers de base créés; tag intact. Écart: deux fichiers/dossiers attendus comme restes sont encore présents et les nouveaux dossiers n'apparaissent pas dans l'arbre. |
 | P0-T5 | ✅ Réglages Unity pour Git | ✅ Terminé (preuve partielle) | P0-T4 | Unity/Git réglé, clone propre, `.editorconfig`; branche portant ce nom présente mais pas de preuve de merge dans la liste de branches. |
-| P0-T6 | Assembly Definitions | À faire | P0-T4 | Six `.asmdef` aux frontières de couches; Core isolé du moteur. |
+| P0-T6 | Assembly Definitions |✅ Terminé (preuve partielle) | P0-T4 | Six `.asmdef` aux frontières de couches; Core isolé du moteur. | Les `.asmdef` de tests n'ont pas été implémentés |
 | P0-T7 | Compilation du Core hors Unity | À faire | P0-T6 | Projet dotnet Core/Bots et squelette console partageant les sources; `dotnet build` vide réussi. |
 | P0-T8 | Intégration continue | À faire | P0-T7 | GitHub Actions compile Core et exécute le squelette console sur chaque PR; test PR concluant. |
 | P0-T9 | Règles d'équipe GitHub | À faire | P0-T4 | Protection de `main`, PR obligatoire, modèles et tableau GitHub Projects; développeur invité. |
