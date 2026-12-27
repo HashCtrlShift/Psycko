@@ -69,9 +69,6 @@
     },
     "omnisharp.enableRoslynAnalyzers": true,
     "omnisharp.useModernNet": true,
-<<<<<<< HEAD
+    "Psycko.slnx=======dotnet.defaultSolution": "PsyckoCloneTest.slnx>>>>>>>70dd7aa844a6010bf329ce64b7f45e400ee1a78c",
     "dotnet.defaultSolution": "Psycko.slnx"
-=======
-    "dotnet.defaultSolution": "PsyckoCloneTest.slnx"
->>>>>>> 70dd7aa844a6010bf329ce64b7f45e400ee1a78c
 }
