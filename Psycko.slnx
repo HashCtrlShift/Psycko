@@ -1,2 +1,12 @@
-﻿<Solution>
+<Solution>
+  <Folder Name="/Tools/">
+    <Project Path="Tools/PsyckoConsole/PsyckoConsole.csproj" />
+  </Folder>
+  <Folder Name="/Tools/PsyckoConsole/" />
+  <Folder Name="/Tools/PsyckoConsole/Bots/">
+    <Project Path="Tools/PsyckoConsole/Bots/Psycko.Bots.csproj" />
+  </Folder>
+  <Folder Name="/Tools/PsyckoConsole/Core/">
+    <Project Path="Tools/PsyckoConsole/Core/Psycko.Core.csproj" />
+  </Folder>
 </Solution>

@@ -13,7 +13,7 @@
 - Psycko est un jeu de cartes compétitif en ligne, lancé en français en France ; plateformes prévues : Android puis PC via Steam. iOS est reporté.
 - Unity 6000.3.19f1 LTS, gabarit 2D Universel (URP), C#, Photon Fusion 2.x, PlayFab ; achats via Unity IAP sur Android et système de paiement Steam sur PC.
 - Éditeur : VS Code avec C# Dev Kit et extension Unity. Versioning : Git, GitHub et GitHub Desktop.
-- Tests : NUnit EditMode et Unity Code Coverage. Simulation : console dotnet `Tools/PsyckoConsole/`, plus application Unity locale. Le Core partagé compile dans Unity et avec dotnet.
+- Tests : NUnit EditMode et Unity Code Coverage. Simulation : console dotnet `Tools/PsyckoConsole/`, plus application Unity locale. Le Core partagé compile dans Unity et avec dotnet. Projets dotnet verrouillés : Core et Bots en `netstandard2.1`, console en `net10.0`; `LangVersion` 9.0 partout. Le SDK requis est .NET 10. Commande : `dotnet build Tools/PsyckoConsole/PsyckoConsole.csproj`. La console reste à la racine du dépôt sous `Tools/PsyckoConsole/`, jamais sous `Assets/`; les projets lient les mêmes sources, sans copie.
 - Outils graphiques : Figma, Inkscape et GIMP. Fichier Figma « Psycko » : `XY8CweX7ldWJPqZ3YAiWqH` (maquettes des écrans de menu ; la table de jeu se règle dans Unity).
 - Ne pas changer la version Unity en cours de phase ; l’équipe utilise la même version.
 - Les achats ne touchent qu’aux cosmétiques, jamais aux règles. Les PowerCards ne sont pas à vendre : elles se débloquent par l’ELO uniquement.
@@ -127,7 +127,7 @@
 
 ## 9. Paliers et critères de sortie
 
-- **Palier 0 — Documents et cadre** : dépôt vide compilable dans Unity et dotnet, CI opérationnelle, `CLAUDE.md` et `ARCHITECTURE.md` reflètent le GDD, outils et assemblies en place.
+- **Palier 0 — Documents et cadre** : dépôt vide compilable dans Unity et dotnet, CI opérationnelle, `CLAUDE.md` et `ARCHITECTURE.md` reflètent le GDD, outils et assemblies en place. Pour P0-T7 : Core/Bots `netstandard2.1`, console `net10.0`, `LangVersion` 9.0, SDK .NET 10.
 - **Palier 1 — Core** : toutes les règles en C# pur ; compile sans erreur ni avertissement dans Unity et `dotnet build`.
 - **Palier 2 — Bots et Console** : un million de parties par mode sans blocage, boucle infinie ni état invalide ; configurations par défaut choisies.
 - **Palier 3 — Tests NUnit** : au moins 90 % de couverture Core, cas limites couverts par test nommé, CI refuse les régressions.
