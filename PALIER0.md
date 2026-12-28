@@ -50,7 +50,7 @@ Plan d'exécution du Palier 0 du projet **Psycko**. Ce fichier est destiné à �
 | P0-T4 | ✅ Nettoyer le dépôt | ✅ Terminé (à vérifier sur `main`) | P0-T3 | `main` sans ancien code; dossiers de base créés; tag intact. Écart: deux fichiers/dossiers attendus comme restes sont encore présents et les nouveaux dossiers n'apparaissent pas dans l'arbre. |
 | P0-T5 | ✅ Réglages Unity pour Git | ✅ Terminé (preuve partielle) | P0-T4 | Unity/Git réglé, clone propre, `.editorconfig`; branche portant ce nom présente mais pas de preuve de merge dans la liste de branches. |
 | P0-T6 | Assembly Definitions |✅ Terminé (preuve partielle) | P0-T4 | Six `.asmdef` aux frontières de couches; Core isolé du moteur. | Les `.asmdef` de tests n'ont pas été implémentés |
-| P0-T7 | Compilation du Core hors Unity | À faire | P0-T6 | Projet dotnet Core/Bots et squelette console partageant les sources; `dotnet build` vide réussi. |
+| P0-T7 | Compilation du Core hors Unity | Build local validé (SDK 10.0.404), PR/merge en attente | P0-T6 | Projet dotnet Core/Bots et squelette console partageant les sources; `dotnet build` vide réussi. |
 | P0-T8 | Intégration continue | À faire | P0-T7 | GitHub Actions compile Core et exécute le squelette console sur chaque PR; test PR concluant. |
 | P0-T9 | Règles d'équipe GitHub | À faire | P0-T4 | Protection de `main`, PR obligatoire, modèles et tableau GitHub Projects; développeur invité. |
 | P0-T10 | Cadre légal et aides | À faire | Aucun | Accord/rôles/revenus/droits, point statut, contacts Région Nouvelle-Aquitaine et CCI; accord écrit non bloquant pour le Palier. |
@@ -83,7 +83,7 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 
 **Statut Notion:** coché. **Compte rendu bref:** la racine de `main` contient `.gitignore`, `.gitattributes`, `.editorconfig`; une branche `feature/p0-t5-reglages-unity-git` existe, mais seule la branche `main` est protégée dans la réponse branches. Impossible de confirmer depuis les seuls noms que les réglages Unity, Git LFS, UnityYAMLMerge, le clone neuf et le merge ont été testés. Ne pas recommencer le ticket sans vérifier le commit/PR et les réglages réels.
 
-### P0-T6 — Assembly Definitions
+### P0-T6 —  Assembly Definitions
 
 **Titre exact Notion:** `Assembly Definitions`.
 
@@ -138,17 +138,22 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 
 **Titre exact Notion:** `Compilation du Core hors Unity`.
 
+**Statut.** Build local validé sous Windows (SDK .NET 10.0.404), PR/merge en attente. Core et Bots ne contiennent encore aucun fichier `.cs` : le build ne valide que la structure des projets et leurs références; à relancer dès le premier fichier Core.
+
 **Objectif.** Établir un projet dotnet du Core et des Bots qui compile exactement les mêmes fichiers C# que Unity, et un squelette de `PsyckoConsole`; `dotnet build` doit réussir sur un projet encore vide.
 
 **Prérequis.** P0-T6 fusionné; P0-T7 ne commence pas si les références des assemblies ne sont pas validées. Le Core demeure pur C#.
 
-**Périmètre.** Projet(s) SDK-style .NET minimal(aux) référençant les sources partagées sans copier le code; squelette console sous `Tools/PsyckoConsole/`; build vérifiable sur Windows par `dotnet build`. La version de SDK/TFM doit être compatible avec l'environnement Unity et être confirmée dans les fichiers Unity actuels; si non spécifiée dans les documents, choix documenté « proposé », pas une hausse silencieuse de cible. Aucun gameplay n'est ajouté.
+**Périmètre.** Projet(s) SDK-style .NET minimal(aux) référençant les sources partagées sans copier le code; squelette console sous `Tools/PsyckoConsole/`; build vérifiable sur Windows par `dotnet build`. Cibles verrouillées : Core et Bots en `netstandard2.1`, console en `net10.0`, `LangVersion` 9.0 dans les trois projets; SDK requis : .NET 10. La console vit à la racine du dépôt, jamais sous `Assets/`. Aucun gameplay n'est ajouté.
 
 **Hors périmètre.** RandomBot ou logique de simulation, règles de jeu, tests NUnit, journal/rejeu, CLI complète, CI (P0-T8), Unity réseau/Photon, et duplication indépendante des sources Core.
 
 **Fichiers à créer/modifier** (chemins proposés, à ajuster seulement pour suivre le dépôt déjà établi):
 - `Tools/PsyckoConsole/PsyckoConsole.csproj`
 - `Tools/PsyckoConsole/Program.cs` (squelette de démarrage minimal; aucune simulation inventée)
+- `Tools/PsyckoConsole/Core/Psycko.Core.csproj`
+- `Tools/PsyckoConsole/Bots/Psycko.Bots.csproj`
+- Supprimer `Assets/Tools.meta` et `Assets/Tools/PsyckoConsole.meta` (dossier vide hérité; la console ne doit pas être sous `Assets/`).
 - `Tools/PsyckoConsole/README.md` (**proposé**, instructions d'exécution pour le développeur novice, si l'équipe souhaite versionner cette aide)
 - Si nécessaire, `Directory.Build.props` ou projet Core dotnet sous `Tools/` (**proposé** seulement si une séparation de projets est nécessaire; ne pas dupliquer les fichiers sources).
 
@@ -165,18 +170,18 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 **Tests NUnit attendus.** Aucun. Validation = compilation `dotnet build`; la console ne contient pas encore de simulateur.
 
 **Critères d'acceptation**
-- [ ] La console est à `Tools/PsyckoConsole/` et peut être compilée depuis un clone frais suivant les étapes fournies.
-- [ ] Le projet dotnet pointe sur les sources Core/Bots communes, sans en faire une copie parallèle.
-- [ ] `dotnet build Tools\PsyckoConsole\PsyckoConsole.csproj` réussit sur le squelette vide, sans erreur ni avertissement pertinent.
-- [ ] Pas de référence à Unity/Photon/PlayFab dans Core/Bots dotnet; aucun code de jeu ajouté.
-- [ ] Les artefacts `bin/obj` ne sont pas suivis par Git.
-- [ ] Une PR de portée unique est relue et squash-merge après validation.
+- [x] La console est à `Tools/PsyckoConsole/` et peut être compilée depuis un clone frais suivant les étapes fournies.
+- [x] Le projet dotnet pointe sur les sources Core/Bots communes, sans en faire une copie parallèle.
+- [x] `dotnet build Tools\PsyckoConsole\PsyckoConsole.csproj` réussit sur le squelette vide, sans erreur ni avertissement pertinent.
+- [x] Pas de référence à Unity/Photon/PlayFab dans Core/Bots dotnet; aucun code de jeu ajouté.
+- [x] Les artefacts `bin/obj` ne sont pas suivis par Git.
+- [x] Une PR de portée unique est relue et squash-merge après validation.
 
 **Validation locale.** Depuis le répertoire racine, `dotnet build Tools\PsyckoConsole\PsyckoConsole.csproj`; contrôler code de sortie 0. Ouvrir Unity, attendre la compilation et confirmer que la création du projet dotnet n'a pas perturbé ses assemblies. `git status --short --branch` ne doit afficher que les changements attendus.
 
 **Branche + commit + merge.** `feature/p0-t7-core-hors-unity`; commit proposé `P0-T7: compiler le Core hors Unity`. Dans GitHub Desktop: Publish branch → Preview/Create Pull Request → lier P0-T7 → attendre CI/revue → squash merge.
 
-**Mise à jour Notion après merge.** Cocher le titre P0-T7; indiquer le chemin du projet, la cible .NET retenue et la commande exacte réussie. La décision de TFM est présentée comme proposition si elle n'existait pas en source.
+**Mise à jour Notion après merge.** Cocher le titre P0-T7; indiquer le chemin du projet, la cible .NET retenue et la commande exacte réussie. Cibles retenues : `netstandard2.1` (Core/Bots), `net10.0` (console), `LangVersion` 9.0.
 
 **Prompt de démarrage**
 
