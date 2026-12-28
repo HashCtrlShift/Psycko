@@ -83,7 +83,7 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 
 **Statut Notion:** coché. **Compte rendu bref:** la racine de `main` contient `.gitignore`, `.gitattributes`, `.editorconfig`; une branche `feature/p0-t5-reglages-unity-git` existe, mais seule la branche `main` est protégée dans la réponse branches. Impossible de confirmer depuis les seuls noms que les réglages Unity, Git LFS, UnityYAMLMerge, le clone neuf et le merge ont été testés. Ne pas recommencer le ticket sans vérifier le commit/PR et les réglages réels.
 
-### P0-T6 —  Assembly Definitions
+### P0-T6 — ✅ Assembly Definitions
 
 **Titre exact Notion:** `Assembly Definitions`.
 
@@ -117,12 +117,12 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 **Tests NUnit attendus.** Aucun test NUnit de règle n'est demandé. Test de structure/compilation Unity, et test négatif temporaire du `using UnityEngine` dans Core selon le critère du ticket. Si le projet expose un test technique automatisé, ne pas inventer une suite métier; décrire le contrôle effectué.
 
 **Critères d'acceptation**
-- [ ] Les six assemblies sont présentes, nommées correctement, chaque couche étant isolée.
+- [x] Les six assemblies sont présentes, nommées correctement, chaque couche étant isolée.
 - [ ] Core n'a pas de référence au moteur; compilation d'un `using UnityEngine` placé temporairement dans Core échoue bien pour la raison de référence.
-- [ ] Bots dépend uniquement de Core; Progression est C# pur et dépend uniquement du Core; Présentation dépend des contrats/couches prescrites.
+- [x] Bots dépend uniquement de Core; Progression est C# pur et dépend uniquement du Core; Présentation dépend des contrats/couches prescrites.
 - [ ] Assemblies tests référencent les couches autorisées, sans introduire de tests de règles avant le Palier 3.
-- [ ] Aucune couche Réseau/Serveur n'a été créée; Unity ouvre/importe sans erreur résiduelle.
-- [ ] PR unique, CI verte si active, merge squash uniquement après revue.
+- [x] Aucune couche Réseau/Serveur n'a été créée; Unity ouvre/importe sans erreur résiduelle.
+- [x] PR unique, CI verte si active, merge squash uniquement après revue.
 
 **Validation locale.** Unity: attendre la fin de compilation; aucune erreur après retrait de la sentinelle; vérifier au moins l'assembly Core et les références dans les JSON. VS Code terminal: `git status --short --branch`. Ne pas lancer `dotnet build` comme critère de ce ticket (P0-T7 le configure).
 
@@ -134,7 +134,7 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 
 > Je travaille uniquement sur Psycko, ticket P0-T6 « Assembly Definitions ». Je suis développeur solo, débutant Git; Windows, dépôt `C:\Users\raphs\Psycko`, Unity 6000.3.19f1, VS Code et GitHub Desktop. Lis les `CLAUDE.md` et `ARCHITECTURE.md` joints, puis inspecte l'état actuel de `main` et le code avant de modifier quoi que ce soit. L'objectif est de créer les assemblies `Psycko.Core`, `Psycko.Bots`, `Psycko.Presentation`, `Psycko.Progression`, `Psycko.Core.Tests`, `Psycko.Bots.Tests` aux chemins d'architecture, avec dépendances unidirectionnelles; le Core sans référence Unity. Dépendance: P0-T4. Le dépôt observé précédemment ne montrait pas encore les répertoires/scripts attendus et contenait encore `Assets/_Recovery.meta` et `PsyckoCloneTest.slnx`; si cet écart existe toujours, arrête-toi, ne supprime rien et explique la preuve avant de poursuivre. N'écris aucune règle de jeu ni test NUnit métier; ne crée ni Réseau ni Serveur. Explique les changements, fais vérifier l'échec temporaire d'un `using UnityEngine` dans Core sans laisser le fichier sentinelle, puis guide-moi pas à pas pour la validation Unity, branche `feature/p0-t6-assembly-definitions`, PR et merge squash dans GitHub Desktop. Un commit format proposé est `P0-T6: créer les assemblies`; marque-le comme proposition, car les sources ne fixent pas de convention de message. Après merge, rappelle-moi de cocher le ticket dans Notion. Ne prétends pas l'avoir fait.
 
-### P0-T7 — Compilation du Core hors Unity
+### P0-T7 — ✅ Compilation du Core hors Unity
 
 **Titre exact Notion:** `Compilation du Core hors Unity`.
 
