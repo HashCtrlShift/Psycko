@@ -49,8 +49,8 @@ Plan d'exécution du Palier 0 du projet **Psycko**. Ce fichier est destiné à �
 | P0-T3 | ✅ Écrire `ARCHITECTURE.md` | ✅ Terminé | P0-T1 | Architecture en racine, identique à Notion selon le critère du ticket. |
 | P0-T4 | ✅ Nettoyer le dépôt | ✅ Terminé (à vérifier sur `main`) | P0-T3 | `main` sans ancien code; dossiers de base créés; tag intact. Écart: deux fichiers/dossiers attendus comme restes sont encore présents et les nouveaux dossiers n'apparaissent pas dans l'arbre. |
 | P0-T5 | ✅ Réglages Unity pour Git | ✅ Terminé (preuve partielle) | P0-T4 | Unity/Git réglé, clone propre, `.editorconfig`; branche portant ce nom présente mais pas de preuve de merge dans la liste de branches. |
-| P0-T6 | Assembly Definitions |✅ Terminé (preuve partielle) | P0-T4 | Six `.asmdef` aux frontières de couches; Core isolé du moteur. | Les `.asmdef` de tests n'ont pas été implémentés |
-| P0-T7 | Compilation du Core hors Unity | Build local validé (SDK 10.0.404), PR/merge en attente | P0-T6 | Projet dotnet Core/Bots et squelette console partageant les sources; `dotnet build` vide réussi. |
+| P0-T6 | ✅ Assembly Definitions |✅ Terminé (preuve partielle) | P0-T4 | Six `.asmdef` aux frontières de couches; Core isolé du moteur. | Les `.asmdef` de tests n'ont pas été implémentés |
+| P0-T7 | ✅ Compilation du Core hors Unity | ✅ Terminé (PR #11 et #12 fusionnées) | P0-T6 | Projet dotnet Core/Bots et squelette console partageant les sources; `dotnet build` vide réussi. |
 | P0-T8 | Intégration continue | À faire | P0-T7 | GitHub Actions compile Core et exécute le squelette console sur chaque PR; test PR concluant. |
 | P0-T9 | Règles d'équipe GitHub | À faire | P0-T4 | Protection de `main`, PR obligatoire, modèles et tableau GitHub Projects; développeur invité. |
 | P0-T10 | Cadre légal et aides | À faire | Aucun | Accord/rôles/revenus/droits, point statut, contacts Région Nouvelle-Aquitaine et CCI; accord écrit non bloquant pour le Palier. |
@@ -138,7 +138,7 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 
 **Titre exact Notion:** `Compilation du Core hors Unity`.
 
-**Statut.** Build local validé sous Windows (SDK .NET 10.0.404), PR/merge en attente. Core et Bots ne contiennent encore aucun fichier `.cs` : le build ne valide que la structure des projets et leurs références; à relancer dès le premier fichier Core.
+**Statut.** Terminé, PR #11 et #12 fusionnées. Build validé avec le SDK .NET 10 (0 avertissement, 0 erreur). Core et Bots ne contiennent encore aucun fichier `.cs` : le build ne valide que la structure des projets et leurs références; à relancer dès le premier fichier Core.
 
 **Objectif.** Établir un projet dotnet du Core et des Bots qui compile exactement les mêmes fichiers C# que Unity, et un squelette de `PsyckoConsole`; `dotnet build` doit réussir sur un projet encore vide.
 
@@ -153,7 +153,7 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 - `Tools/PsyckoConsole/Program.cs` (squelette de démarrage minimal; aucune simulation inventée)
 - `Tools/PsyckoConsole/Core/Psycko.Core.csproj`
 - `Tools/PsyckoConsole/Bots/Psycko.Bots.csproj`
-- Supprimer `Assets/Tools.meta` et `Assets/Tools/PsyckoConsole.meta` (dossier vide hérité; la console ne doit pas être sous `Assets/`).
+- `Assets/Tools.meta` et `Assets/Tools/PsyckoConsole.meta` : supprimés (la console ne doit pas être sous `Assets/`).
 - `Tools/PsyckoConsole/README.md` (**proposé**, instructions d'exécution pour le développeur novice, si l'équipe souhaite versionner cette aide)
 - Si nécessaire, `Directory.Build.props` ou projet Core dotnet sous `Tools/` (**proposé** seulement si une séparation de projets est nécessaire; ne pas dupliquer les fichiers sources).
 
@@ -185,7 +185,7 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 
 **Prompt de démarrage**
 
-> Exécute uniquement le ticket P0-T7 « Compilation du Core hors Unity ». Contexte: Psycko, développeur solo novice en Git, Windows, repo `C:\Users\raphs\Psycko`, Unity 6000.3.19f1, VS Code et GitHub Desktop. Lis les fichiers joints `CLAUDE.md` et `ARCHITECTURE.md`, puis inspecte `main`, les asmdef et toute config avant d'écrire. P0-T6 doit être fusionné. Crée le squelette dotnet de `Tools/PsyckoConsole/` qui compile les fichiers Core/Bots déjà partagés avec Unity, sans copier les sources, et fais réussir `dotnet build` sur un projet vide. Le SDK/TFM n'est pas fixé par les sources consultées: déduis une valeur compatible du projet, explicite-la comme proposition et n'augmente pas arbitrairement la cible. Pas de règles de jeu, RandomBot, tests NUnit, réseau ni simulation. Guide-moi en PowerShell pour vérifier `ProjectVersion.txt`, créer la branche `feature/p0-t7-core-hors-unity`, lancer le build et éliminer `bin/obj` du suivi. Propose le commit `P0-T7: compiler le Core hors Unity` sans prétendre que ce format est verrouillé; guide la PR et le squash-merge via GitHub Desktop, puis rappelle la mise à jour Notion.
+> Exécute uniquement le ticket P0-T7 « Compilation du Core hors Unity ». Contexte: Psycko, développeur solo novice en Git, Windows, repo `C:\Users\raphs\Psycko`, Unity 6000.3.19f1, VS Code et GitHub Desktop. Lis les fichiers joints `CLAUDE.md` et `ARCHITECTURE.md`, puis inspecte `main`, les asmdef et toute config avant d'écrire. P0-T6 doit être fusionné. Crée le squelette dotnet de `Tools/PsyckoConsole/` qui compile les fichiers Core/Bots déjà partagés avec Unity, sans copier les sources, et fais réussir `dotnet build` sur un projet vide. Cibles verrouillées : Core et Bots en `netstandard2.1`, console en `net10.0`, `LangVersion` 9.0; SDK requis : .NET 10. Ne les modifie pas. Pas de règles de jeu, RandomBot, tests NUnit, réseau ni simulation. Guide-moi en PowerShell pour vérifier `ProjectVersion.txt`, créer la branche `feature/p0-t7-core-hors-unity`, lancer le build et éliminer `bin/obj` du suivi. Propose le commit `P0-T7: compiler le Core hors Unity` sans prétendre que ce format est verrouillé; guide la PR et le squash-merge via GitHub Desktop, puis rappelle la mise à jour Notion.
 
 ### P0-T8 — Intégration continue
 
@@ -449,7 +449,7 @@ Ordre conseillé respectant les dépendances: les tickets indépendants P0-T10 e
 ### Inventaire des éléments « (proposé) » de ce plan
 
 - Format de message de commit `P0-Tn: verbe bref`, car aucune convention de commit n'est écrite dans les sources.
-- Chemins `.asmdef` et réglages précis de références des assemblies de test; structure précise du projet .NET, TFM/SDK compatibles, éventuel `README.md` et `Directory.Build.props`.
+- Réglages précis de références des assemblies de test, non encore implémentées.
 - Détails opérationnels CI: `.github/workflows/ci.yml`, permissions minimales, versions d'actions pinées et option d'exécution console neutre; aucun workflow ne doit simuler du gameplay.
 - Schéma précis des templates GitHub, colonnes du Project v2 et arrangement de protection si la configuration existante ne suffit pas.
 - Note documentaire P0-T10 éventuelle; aucune n'est exigée par le ticket.
